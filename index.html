@@ -261,6 +261,9 @@ table.grid.one{min-width:0}
 .label{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed #999;padding:12px 16px;height:56mm;box-sizing:border-box;color:#111}
 .ltxt{display:flex;flex-direction:column;gap:4px}.ltxt b{font-size:22px}.ltxt span{font-size:13px}.lhow{color:#555}.lfoot{color:#888;font-size:11px!important}
 @media print{ header.top,footer,.demo-bar,.noprint,nav{display:none!important} body{background:#fff} .wrap{padding:0;max-width:none} .label{break-inside:avoid} @page{size:A4;margin:10mm} }
+.guide summary{cursor:pointer}
+.guidelist{margin:10px 0 0;padding-left:20px;line-height:1.7}
+.guidelist li{margin-bottom:6px}
 .choice{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px;border-radius:12px}
 </style>
 </head>
@@ -288,7 +291,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '1.9.0';
+const VERSION = '1.9.1';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -1702,8 +1705,19 @@ function renderGearAdmin(){
   const gs=Object.assign({studentOn:false,times:['lunch','break']}, S.school.gear||{});
   const outs=g.filter(x=>x.status==='out').sort((a,b)=>(isLate(b.dueAt)-isLate(a.dueAt)) || (a.dueAt<b.dueAt?-1:1));
   const checks=g.filter(x=>x.status==='check');
-  const dayEnd=todayAt(GEAR_DAY_END);
-  let h=`<div class="card"><h2>기구 창고</h2><div class="gsum"><span><b>${cnt('available')}</b>창고에 있음</span><span><b>${cnt('out')}</b>빌려 감</span><span class="${checks.length?'warn':''}"><b>${checks.length}</b>점검 필요</span></div>
+  const dayEnd=todayAt(GEAR_DAY_END); let h0;
+  h0=`<details class="card guide" ${g.length?'':'open'}><summary><b>기구 창고 사용 안내</b> <span class="muted">처음이면 열어 보세요</span></summary>
+    <ol class="guidelist">
+      <li><b>기구 등록</b> — '기구 등록'을 눌러 바구니·묶음 하나를 기구 하나로 넣어요 (예: 피구공 바구니 10개, 줄넘기 20개 묶음). 학생도 빌려도 되는 기구면 '학생도 빌릴 수 있는 기구'에 체크해요.</li>
+      <li><b>태그 붙이기</b> — 기구마다 '태그·QR'을 눌러 주소를 복사해요. 폰에 'NFC Tools' 같은 무료 앱을 깔고 <b>쓰기 → 기록 추가 → URL</b>에 주소를 붙여 넣은 뒤 NFC 스티커(NTAG213·215)에 대면 끝이에요. 아이폰·안드로이드 모두 앱 없이 찍으면 바로 열려요.</li>
+      <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 A4로 뽑아 바구니에 태그와 함께 붙여요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
+      <li><b>빌리기·반납</b> — 태그를 찍으면 창고에 있는 기구는 [빌리기], 빌려 간 기구는 [반납] 화면이 떠요. 반납은 물건을 든 사람 누구나 할 수 있어요. 선생님이 그 시간 찜! 예약이 있으면 그 수업용으로 자동 연결돼요.</li>
+      <li><b>학생 빌리기</b> — 아래 '학생 빌리기'를 켜고 시간(점심시간·쉬는 시간)을 고르면, 학생은 학년·반·이름만 적고 빌려요. 한 번에 하나만 빌릴 수 있고, 점심시간은 설정의 요일별 신청 학년을 따라요.</li>
+      <li><b>점검</b> — 반납할 때 '개수 모자람'이나 '고장'을 고르면 '점검 필요'로 올라와요. 확인한 뒤 '점검 끝'을 눌러야 다시 빌릴 수 있어요.</li>
+      <li><b>하교 전 확인</b> — 늦은 기구는 빨간색으로 위에 보이고, '하교 전 점검'에 오후 ${GEAR_DAY_END}까지 안 돌아온 기구가 모여요. 담임 선생님은 '내 예약'에서 우리 반이 빌린 기구를 볼 수 있어요.</li>
+      <li><b>창고 모드 (선택)</b> — 창고 앞 태블릿·노트북에 키보드 방식 NFC 리더기를 꽂고 '창고 모드 켜기'를 누르면, 이름표와 바구니를 찍어 빌리기·반납하는 전용 화면이 돼요. 기구는 수정 창의 '태그 찍어서 연결', 학생 이름표는 '학생 이름표'에서 명렬표를 넣고 차례로 찍어 연결해요. 끌 때는 켤 때 정한 비밀번호가 필요해요.</li>
+    </ol></details>`;
+  let h=h0+`<div class="card"><h2>기구 창고</h2><div class="gsum"><span><b>${cnt('available')}</b>창고에 있음</span><span><b>${cnt('out')}</b>빌려 감</span><span class="${checks.length?'warn':''}"><b>${checks.length}</b>점검 필요</span></div>
     <div class="row"><button class="pri" data-act="ga-new">기구 등록</button><button data-act="ga-labels" ${g.length?'':'disabled'}>라벨 인쇄</button><button data-act="ga-reload">새로 불러오기</button></div></div>`;
   h+=`<div class="card"><h2>빌려 간 기구 (${outs.length})</h2>${outs.length?`<ul class="list">${outs.map(x=>`<li class="${isLate(x.dueAt)?'lateRow':''}"><b>${esc(x.name)}</b><span class="muted">${esc(x.borrower||'')} · ${esc(whenLabel(x.borrowedAt))}</span><span class="sp"></span><span class="${isLate(x.dueAt)?'late':''}">반납 ${esc(whenLabel(x.dueAt))}${isLate(x.dueAt)?' · 늦음':''}</span></li>`).join('')}</ul>`:'<p class="muted">없어요.</p>'}
     <h3>하교 전 점검 (${GEAR_DAY_END}까지)</h3>${outs.length?`<p class="${now()>=dayEnd?'late':''}">아직 안 돌아온 기구: ${outs.map(x=>esc(x.name)).join(', ')}</p>`:'<p class="muted">모두 돌아왔어요.</p>'}</div>`;
