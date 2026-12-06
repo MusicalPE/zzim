@@ -172,6 +172,38 @@ async def main():
         ok(await pg.locator('.kiosk').count()==1,'창고 모드: 비밀번호 틀리면 안 꺼짐')
         await pg.fill('#k-pin','1234'); await pg.click('[data-act=k-exit-pin]'); await pg.wait_for_timeout(300)
         ok(await pg.locator('.kiosk').count()==0 and '기구 창고' in await pg.inner_text('main'),'창고 모드 끄기')
+        # ---- 10. 안드로이드 폰으로 태그에 쓰기 (Web NFC 흉내) ----
+        pg3=await b.new_page(viewport={'width':420,'height':860})
+        pg3.on('pageerror',lambda e:errs.append(str(e)))
+        await pg3.add_init_script("""
+          window.__written=[]; window.__readers=[];
+          window.NDEFReader=class{ constructor(){ window.__readers.push(this); this.onreading=null; }
+            async scan(o){ this.sig=o&&o.signal; }
+            async write(m){ if(window.__lockTag) throw new Error('locked'); window.__written.push(m.records[0].data); } };
+          window.__nfcTap=(sn)=>{ const r=window.__readers[window.__readers.length-1]; r.onreading && r.onreading({serialNumber:sn}); };
+        """)
+        await pg3.goto(BASE+'?test=1&demo'); await pg3.wait_for_timeout(300)
+        if await pg3.locator('[data-act=logout]').count(): await pg3.click('[data-act=logout]')
+        await pg3.click('.tlist button:has-text("김체육")'); await pg3.click('[data-act=view][data-v=gear]'); await pg3.wait_for_timeout(400)
+        await pg3.click('[data-act=ga-tag][data-id=g-demo03]'); await pg3.wait_for_timeout(100)
+        ok(await pg3.locator('[data-act=ga-write]').count()==1,'안드로이드: 이 폰으로 태그에 쓰기 단추')
+        await pg3.click('[data-act=ga-write]'); await pg3.wait_for_timeout(150)
+        ok('폰 뒷면을 대' in await pg3.inner_text('.modal'),'안드로이드: 대 달라는 안내')
+        await pg3.evaluate("window.__nfcTap('04:a1:b2:c3')"); await pg3.wait_for_timeout(300)
+        ok('이미' in await pg3.inner_text('.modal') and await pg3.evaluate("window.__written.length")==0,'안드로이드: 다른 곳에 쓰인 태그면 쓰지 않음')
+        await pg3.click('[data-act=ga-write]'); await pg3.wait_for_timeout(150)
+        await pg3.evaluate("window.__nfcTap('04:9a:8b:7c')"); await pg3.wait_for_timeout(400)
+        w=await pg3.evaluate("window.__written")
+        ok(len(w)==1 and 's=demo&g=g-demo03' in w[0],'안드로이드: 태그에 기구 주소 기록')
+        ok((await pg3.evaluate("window.__jjim.gstore().getGear('g-demo03')"))['tagUid']=='049A8B7C' and '049A8B7C' in await pg3.inner_text('.modal'),'안드로이드: 같은 순간 태그 번호 연결')
+        await pg3.evaluate("window.__lockTag=true"); await pg3.click('[data-act=ga-write]'); await pg3.wait_for_timeout(150)
+        await pg3.evaluate("window.__nfcTap('04:11:22:33')"); await pg3.wait_for_timeout(300)
+        ok('쓰지 못했어요' in await pg3.inner_text('.modal'),'안드로이드: 잠긴 태그 안내')
+        await pg3.close()
+        # NFC 없는 기기(PC·아이폰)에서는 안내만
+        await pg.click('[data-act=ga-tag][data-id=g-demo01]'); await pg.wait_for_timeout(100)
+        ok(await pg.locator('[data-act=ga-write]').count()==0 and '안드로이드 폰의 크롬' in await pg.inner_text('.modal'),'NFC 없는 기기: 쓰기 단추 숨기고 안내')
+        await pg.click('.modal [data-act=close]')
         # UID 맞추기 함수
         c=await pg.evaluate("window.__jjim.uidCandidates('04:a2:b3:c4')")
         ok('04A2B3C4' in c and 'C4B3A204' in c,'UID 후보(대문자·바이트 뒤집기)')

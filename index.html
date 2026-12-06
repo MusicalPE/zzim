@@ -264,6 +264,9 @@ table.grid.one{min-width:0}
 .guide summary{cursor:pointer}
 .guidelist{margin:10px 0 0;padding-left:20px;line-height:1.7}
 .guidelist li{margin-bottom:6px}
+.nfcbox{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f3f1ea}
+.nfcbox.wait{background:#fff6d9;border:2px solid #f2c230}
+.nfcbox.ok{background:#dfeee6;color:var(--ok)}
 .choice{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px;border-radius:12px}
 </style>
 </head>
@@ -291,7 +294,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '1.9.1';
+const VERSION = '2.0.0';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -854,6 +857,7 @@ function renderModal(){
       <div class="acts"><button class="pri" data-act="tt-save" data-tk="${esc(md.tk)}">저장</button><button class="warn" data-act="tt-clear" data-tk="${esc(md.tk)}">비우기</button><button data-act="close">닫기</button></div>`; }
   else if(md.type==='gearedit') body = gearEditModal();
   else if(md.type==='geartag'){ const x=GA.gear.find(g=>g.id===md.id); body = x?gearTagModal(x):''; }
+  if(md.type!=='geartag' && TW.state==='waiting'){ try{ TW.ctrl && TW.ctrl.abort(); }catch(e){} TW.state='idle'; }
   else if(md.type==='tagreg') body = tagRegModal();
   else if(md.type==='invite') body = `<h2>${md.fresh?'학교를 만들었어요':'선생님 초대'}</h2>${inviteBlock(260)}<div class="acts"><button data-act="close">닫기</button></div>`;
   m.innerHTML = `<div class="modal-bg" data-act="close-bg"><div class="modal">${body}</div></div>`;
@@ -1709,7 +1713,7 @@ function renderGearAdmin(){
   h0=`<details class="card guide" ${g.length?'':'open'}><summary><b>기구 창고 사용 안내</b> <span class="muted">처음이면 열어 보세요</span></summary>
     <ol class="guidelist">
       <li><b>기구 등록</b> — '기구 등록'을 눌러 바구니·묶음 하나를 기구 하나로 넣어요 (예: 피구공 바구니 10개, 줄넘기 20개 묶음). 학생도 빌려도 되는 기구면 '학생도 빌릴 수 있는 기구'에 체크해요.</li>
-      <li><b>태그 붙이기</b> — 기구마다 '태그·QR'을 눌러 주소를 복사해요. 폰에 'NFC Tools' 같은 무료 앱을 깔고 <b>쓰기 → 기록 추가 → URL</b>에 주소를 붙여 넣은 뒤 NFC 스티커(NTAG213·215)에 대면 끝이에요. 아이폰·안드로이드 모두 앱 없이 찍으면 바로 열려요.</li>
+      <li><b>태그 붙이기</b> — 안드로이드 폰이면 크롬으로 찜!을 열고 기구의 '태그·QR' → <b>이 폰으로 태그에 쓰기</b>를 누른 뒤 NFC 스티커(NTAG213·215)에 대면 끝이에요. 창고 모드용 태그 번호도 함께 연결돼요. 아이폰은 '태그·QR'에서 주소를 복사해 'NFC Tools' 같은 무료 앱의 <b>쓰기 → 기록 추가 → URL</b>에 붙여 넣고 스티커에 대요. 다 쓴 태그는 아이폰·안드로이드 모두 앱 없이 찍으면 바로 열려요.</li>
       <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 A4로 뽑아 바구니에 태그와 함께 붙여요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
       <li><b>빌리기·반납</b> — 태그를 찍으면 창고에 있는 기구는 [빌리기], 빌려 간 기구는 [반납] 화면이 떠요. 반납은 물건을 든 사람 누구나 할 수 있어요. 선생님이 그 시간 찜! 예약이 있으면 그 수업용으로 자동 연결돼요.</li>
       <li><b>학생 빌리기</b> — 아래 '학생 빌리기'를 켜고 시간(점심시간·쉬는 시간)을 고르면, 학생은 학년·반·이름만 적고 빌려요. 한 번에 하나만 빌릴 수 있고, 점심시간은 설정의 요일별 신청 학년을 따라요.</li>
@@ -1763,7 +1767,44 @@ function gearTagModal(x){
     <p>NFC 태그에는 아래 주소를 'URL'로 기록하세요. ('NFC Tools' 같은 무료 앱 → 쓰기 → URL 기록 → 붙여 넣기)</p><p class="url">${esc(url)}</p>
     <p class="muted">같은 주소의 QR을 태그 옆에 붙이면 NFC가 없는 폰으로도 열 수 있어요.</p>
     <div class="row"><button class="pri" data-act="ga-copy" data-id="${x.id}">주소 복사</button></div></div></div>
+    ${nfcWriteBox(x)}
     <div class="acts"><button data-act="close">닫기</button></div>`;
+}
+/* 안드로이드 크롬: 이 폰으로 태그에 바로 쓰기 (주소 기록 + 고유번호 연결을 한 번에) */
+const TW = { id:null, state:'idle', msg:'', ctrl:null };
+function nfcWriteBox(x){
+  if(!('NDEFReader' in window)) return `<p class="muted nfcbox">안드로이드 폰의 크롬에서 이 창을 열면, 앱 없이 여기서 바로 태그에 쓸 수 있어요.</p>`;
+  const st = TW.id===x.id ? TW.state : 'idle';
+  if(st==='waiting') return `<div class="nfcbox wait"><b>스티커에 폰 뒷면을 대 주세요</b><br><span class="muted">대고 1~2초 기다리면 기록돼요.</span><div class="row" style="margin-top:8px"><button data-act="ga-write-stop">그만두기</button></div></div>`;
+  if(st==='done') return `<div class="nfcbox ok"><b>${esc(TW.msg)}</b><div class="row" style="margin-top:8px"><button data-act="ga-write" data-id="${x.id}">다른 스티커에 또 쓰기</button></div></div>`;
+  return `<div class="nfcbox">${st==='error'?`<p class="late">${esc(TW.msg)}</p>`:''}<button class="pri" data-act="ga-write" data-id="${x.id}">이 폰으로 태그에 쓰기</button>
+    <p class="muted">한 번 대면 이 기구 주소를 태그에 기록하고, 창고 모드용 태그 고유번호도 함께 연결해요.${x.tagUid?` (지금 연결된 번호: ${esc(x.tagUid)})`:''}</p></div>`;
+}
+async function nfcWriteStart(x){
+  const gs=gearStore(ui.code), url=tagUrl(ui.code, x.id);
+  try{ if(TW.ctrl) TW.ctrl.abort(); }catch(e){}
+  TW.id=x.id; TW.state='waiting'; TW.msg=''; renderModal();
+  const ctrl=new AbortController(); TW.ctrl=ctrl;
+  const fail=m=>{ try{ctrl.abort();}catch(e){} TW.state='error'; TW.msg=m; renderModal(); };
+  try{
+    const r=new NDEFReader();
+    await r.scan({signal:ctrl.signal});
+    r.onreadingerror = ()=>fail('태그를 읽지 못했어요. 폰을 스티커에 조금 더 오래 대 주세요.');
+    r.onreading = async ev => {
+      r.onreading=null;
+      const u=normUid(ev.serialNumber||'', 'hex');
+      if(u){ const taken=await uidTaken(gs, u, x.id); if(taken) return fail(taken+' 다른 스티커를 써 주세요.'); }
+      try{ await r.write({records:[{recordType:'url', data:url}]}, {overwrite:true, signal:ctrl.signal}); }
+      catch(e){ return fail('태그에 쓰지 못했어요. 잠긴 태그이거나 너무 빨리 뗐을 수 있어요. 다시 대 주세요.'); }
+      try{ ctrl.abort(); }catch(e){}
+      if(u){ await gs.saveGear({id:x.id, tagUid:u}); const g=GA.gear.find(z=>z.id===x.id); if(g) g.tagUid=u; }
+      TW.state='done'; TW.msg = u ? `기록했어요. 태그 번호 ${u}도 연결했어요.` : '기록했어요.'; renderModal();
+    };
+  }catch(e){
+    if(e && e.name==='NotAllowedError') fail('NFC 사용을 허락해 주세요. 폰 설정에서 NFC가 켜져 있는지도 확인해 주세요.');
+    else if(e && e.name==='AbortError') return;
+    else fail('NFC를 켜지 못했어요. 폰 설정에서 NFC를 켜 주세요.');
+  }
 }
 function renderLabels(){
   const g=GA.gear;
@@ -1788,6 +1829,8 @@ async function gearAdminAct(a, b){
     case 'ga-checkdone': { const r=await gs.finishCheck(id); if(r.error) return toast(r.error); toast('점검 끝. 다시 빌릴 수 있어요.'); await gearAdminLoad(); return; }
     case 'ga-tag': ui.modal={type:'geartag', id}; renderModal(); return;
     case 'ga-copy': await copyText(tagUrl(ui.code,id)); return;
+    case 'ga-write': { const x=GA.gear.find(z=>z.id===id); if(x) await nfcWriteStart(x); return; }
+    case 'ga-write-stop': try{ TW.ctrl && TW.ctrl.abort(); }catch(e){} TW.state='idle'; renderModal(); return;
     case 'ga-labels': ui.view='labels'; render(); return;
     case 'ga-back': ui.view='gear'; render(); return;
     case 'ga-print': try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요.'); } return;
