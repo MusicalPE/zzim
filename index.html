@@ -217,6 +217,50 @@ table.grid.one{min-width:0}
 .startcard:hover{border-color:var(--ink)}
 .startcard b{font-size:16px}.startcard span{font-size:13px;color:var(--sub);font-weight:400}
 .startcard:first-of-type{border-color:var(--red)}
+.gearwrap{max-width:560px}
+.gearcard h1{font-family:var(--head);font-weight:400;font-size:34px;margin:6px 0 2px}
+.gearhead{margin-bottom:8px}
+.gst{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#eee}
+.gst-available{background:#dfeee6;color:var(--ok)} .gst-out{background:#e2ecf7;color:var(--blue)} .gst-check{background:#fde3de;color:var(--danger)}
+.whoami{font-size:14px;color:var(--sub);margin:4px 0 10px}
+.bigbtn{display:block;width:100%;text-align:center;font-size:22px;font-weight:700;padding:18px;border-radius:16px;background:var(--red);border-color:var(--red);color:#fff;margin:14px 0 8px;text-decoration:none}
+.bigbtn.sub{background:#fff;color:var(--ink);border-color:var(--ink);font-size:18px;padding:14px}
+.chipline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chipline .muted{min-width:64px}
+.chip{padding:8px 14px;border-radius:999px;border-width:2px;border-color:#d6d3c9;font-size:15px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.warnchip.on{background:var(--danger);border-color:var(--danger)}
+.sugbox{display:block;background:#eef6f1;border:2px solid #b9d9c6;border-radius:12px;padding:10px 12px;margin:8px 0}
+.outinfo{background:#f3f1ea;border-radius:12px;padding:10px 12px}
+.late{color:var(--danger);font-weight:700}
+.lateRow{background:#fff1ee}
+.gsum{display:flex;gap:10px;margin:8px 0 12px}.gsum span{flex:1;background:#f3f1ea;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--sub)}
+.gsum b{display:block;font-size:26px;color:var(--ink)} .gsum span.warn b{color:var(--danger)}
+.gearlist{display:flex;flex-direction:column;gap:8px}.gitem{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+.gearnote{color:var(--yellow)!important}
+.done h2{color:var(--ok)}
+.tagreg-in{width:100%;font-size:18px;padding:10px;margin:8px 0}
+/* 창고 모드 */
+.kiosk{position:fixed;inset:0;background:var(--board);color:#fff;display:flex;flex-direction:column;z-index:10}
+.kbar{display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(0,0,0,.25)}
+.kbar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.kbody{flex:1;overflow:auto;padding:28px 32px;text-align:center}
+.kbody h1{font-family:var(--head);font-weight:400;font-size:52px;margin:10px 0}
+.ksub{font-size:20px;color:rgba(255,255,255,.75)}
+.kwho{font-size:24px;color:var(--yellow);margin:0}
+.krow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0;font-size:20px}
+.krow input,.krow select{font-size:20px}
+.kchip{font-size:22px;padding:12px 22px;border-radius:999px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.kchip.on{background:#fff;color:var(--board);border-color:#fff}
+.kchip.teacher{border-color:var(--yellow);color:var(--yellow)}
+.kbig{font-size:32px;font-weight:700;padding:20px 60px;border-radius:20px;background:var(--red);border-color:var(--red);color:#fff;margin:18px 0}
+.kresult{margin-top:12vh}.kresult h1{font-size:72px}.kresult p{font-size:26px}.kresult.good h1{color:#9ee6b8}.kresult.bad h1{color:#ffb4a6}
+.kiosk-in{position:absolute;left:-9999px;top:0;width:10px;opacity:0}
+/* 라벨 인쇄 */
+.labels{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff}
+.label{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed #999;padding:12px 16px;height:56mm;box-sizing:border-box;color:#111}
+.ltxt{display:flex;flex-direction:column;gap:4px}.ltxt b{font-size:22px}.ltxt span{font-size:13px}.lhow{color:#555}.lfoot{color:#888;font-size:11px!important}
+@media print{ header.top,footer,.demo-bar,.noprint,nav{display:none!important} body{background:#fff} .wrap{padding:0;max-width:none} .label{break-inside:avoid} @page{size:A4;margin:10mm} }
 .choice{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px;border-radius:12px}
 </style>
 </head>
@@ -244,7 +288,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '1.8.1';
+const VERSION = '1.9.0';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -559,6 +603,7 @@ function demoSchool(){
   const s = emptySchool('햇살초등학교');
   s.school.classes = ['1-1','1-2','2-1','2-2','3-1','3-2','4-1','4-2','5-1','5-2','6-1','6-2'];
   s.school.setupDone = true;
+  s.school.gear = {studentOn:true, times:['lunch','break']};
   s.places.push({id:'p_multi',name:'다목적실',outdoor:false});
   const T = (id,name,kind,cls,admin) => ({id,name,kind,cls:cls||'',admin:!!admin});
   s.teachers = [
@@ -672,7 +717,8 @@ function onState(s){
     if(t){ login(t); return; }
     ui.loginStep='register';
   }
-  if(ME){ ME = teacherOf(S, ME.id) || null; if(!ME){ logout(); return; } }
+  if(ui.gear){ gearOnState(); return; }
+  if(ME){ ME = teacherOf(S, ME.id) || null; if(!ME){ logout(); return; } gearOnTeacher(); }
   if(!ui.place || !S.places.some(p=>p.id===ui.place)) ui.place = S.places[0] && S.places[0].id;
   // 마감 지난 신청이 있으면 정리 (누가 열든 같은 결과)
   if(!resolving && Object.keys(S.bids).some(k=>deadlineOf(splitKey(k).date)<=now())){
@@ -697,7 +743,9 @@ async function signOutAll(){ ME=null; ui.modal=null; if(unsub){ try{unsub();}cat
    ============================================================ */
 function render(){
   const app=document.getElementById('app');
+  if(ui.gear){ app.innerHTML = renderGearPage(); renderModal(); return; }
   if(!ME){ app.innerHTML = renderLogin(); renderModal(); return; }
+  if(kioskOn() && canManage(ME)){ if(!K.loaded){ K.loaded=true; kioskStart(); } app.innerHTML = renderKiosk(); renderModal(); setTimeout(kioskFocus,0); return; }
   const unread = S.messages.filter(m=>m.to===ME.id && !m.read).length;
   app.innerHTML = `
   ${DEMO?`<div class="demo-bar"><div class="wrap">체험 모드예요. 기록은 이 기기에만 저장되고, 다른 선생님 화면에는 보이지 않아요.
@@ -707,12 +755,12 @@ function render(){
     <span class="sp"></span>
     <nav class="tabs">
       ${tabBtn('board','예약판')}${tabBtn('mine','내 예약')}${tabBtn('inbox','알림'+(unread?`<span class="badge">${unread}</span>`:''))}
-      ${canManage(ME)?tabBtn('settings','설정'):''}
+      ${canManage(ME)?tabBtn('gear','기구 창고'):''}${canManage(ME)?tabBtn('settings','설정'):''}
       ${FEEDBACK_URL?`<a class="fb" href="${esc(FEEDBACK_URL)}" target="_blank" rel="noopener">의견 보내기</a>`:''}
     </nav>
     <span class="who">${esc(ME.name)}${ME.cls?' · '+esc(ME.cls):''} <button class="ghost small" data-act="${DEMO?'logout':'signout'}">나가기</button></span>
   </div></header>
-  <main class="wrap">${ ui.view==='setup'?renderSetup(): ui.view==='board'?renderBoard(): ui.view==='mine'?renderMine(): ui.view==='inbox'?renderInbox(): renderSettings() }</main>
+  <main class="wrap">${ ui.view==='setup'?renderSetup(): ui.view==='gear'?renderGearAdmin(): ui.view==='labels'?renderLabels(): ui.view==='board'?renderBoard(): ui.view==='mine'?renderMine(): ui.view==='inbox'?renderInbox(): renderSettings() }</main>
   <footer>찜! ${VERSION} · 음악적체육인</footer>`;
   renderModal();
   if(ui.view==='setup') setupPreview();
@@ -785,6 +833,7 @@ function renderCell(i){
     case 'direct': mag=`<span class="mag slot"></span>`; note=`남은 칸<small>바로 예약</small>${rel}`; break;
     case 'pastopen': note=''; break;
   }
+  { const gn=gearNamesFor(i.k); if(gn.length) note += `<small class="gearnote">기구: ${esc(gn.join(', '))}</small>`; }
   return `<button class="cell${i.past?' past':''}${extra}" data-act="slot" data-k="${esc(i.k)}">${mag}<span class="note">${note}</span></button>`;
 }
 /* ----- 칸을 눌렀을 때 ----- */
@@ -800,6 +849,9 @@ function renderModal(){
     body = `<h2>${esc(placeOf(S,pid).name)} · ${DOW[dw]}요일 ${pr}교시 체육</h2><p class="muted">수업에 들어오는 반을 모두 고르세요. 두 반 이상이면 합반이에요.</p>
       <div class="mergelist">${S.school.classes.map(c=>`<label><input type="checkbox" data-ttc="${esc(c)}" ${cs.includes(c)?'checked':''}> ${esc(c)}</label>`).join('')}</div>
       <div class="acts"><button class="pri" data-act="tt-save" data-tk="${esc(md.tk)}">저장</button><button class="warn" data-act="tt-clear" data-tk="${esc(md.tk)}">비우기</button><button data-act="close">닫기</button></div>`; }
+  else if(md.type==='gearedit') body = gearEditModal();
+  else if(md.type==='geartag'){ const x=GA.gear.find(g=>g.id===md.id); body = x?gearTagModal(x):''; }
+  else if(md.type==='tagreg') body = tagRegModal();
   else if(md.type==='invite') body = `<h2>${md.fresh?'학교를 만들었어요':'선생님 초대'}</h2>${inviteBlock(260)}<div class="acts"><button data-act="close">닫기</button></div>`;
   m.innerHTML = `<div class="modal-bg" data-act="close-bg"><div class="modal">${body}</div></div>`;
 }
@@ -989,6 +1041,8 @@ function renderMine(){
   const line = k => { const {placeId,date,period}=splitKey(k); return `<b>${dateLabel(date)} ${plabel(period)}</b> ${esc(placeOf(S,placeId).name)}`; };
   let h = `<div class="card"><h2>확정된 사용 (${books.length})</h2>`;
   h += books.length? `<ul class="list">${books.map(k=>`<li>${line(k)} <span class="muted">${S.bookings[k].how==='rain'?'우천 이동':S.bookings[k].how==='bid'?'신청 확정':'바로 예약'}${(S.bookings[k].with||[]).length?' · '+esc(glabel(S.bookings[k]))+' 합반':''}</span><span class="sp"></span><button class="small" data-act="slot" data-k="${esc(k)}">보기</button></li>`).join('')}</ul>` : `<p class="muted">아직 없어요.</p>`;
+  if(ME.cls){ const mineG=OPEN_LOANS.filter(l=>`${l.grade}-${l.class}`===ME.cls);
+    h += `</div><div class="card"><h2>우리 반이 빌린 기구 (${mineG.length})</h2>` + (mineG.length?`<ul class="list">${mineG.map(l=>`<li><b>${esc(l.gearName)}</b><span class="muted">${esc(l.name)} · ${esc(l.purpose||'')}</span><span class="sp"></span><span class="${isLate(l.dueAt)?'late':''}">반납 ${esc(whenLabel(l.dueAt))}${isLate(l.dueAt)?' · 늦음':''}</span></li>`).join('')}</ul>`:'<p class="muted">없어요.</p>'); }
   h += `</div><div class="card"><h2>신청 중 (${bids.length})</h2>`;
   h += bids.length? `<ul class="list">${bids.map(k=>`<li>${line(k)} <span class="muted">${S.bids[k].length}반 신청 · 마감 ${dateLabel(ymd(deadlineOf(splitKey(k).date)))} 오후 3시</span><span class="sp"></span><button class="small" data-act="slot" data-k="${esc(k)}">보기</button></li>`).join('')}</ul>` : `<p class="muted">아직 없어요.</p>`;
   h += `</div><div class="card"><h2>이번 달 사용 횟수</h2><p>${esc(myWho)} 수업 시간: <b>${usageInMonth(S,myWho,today.slice(0,7),false)}회</b> · 점심시간: <b>${usageInMonth(S,myWho,today.slice(0,7),true)}회</b></p><p class="muted">신청·바로 예약으로 쓴 횟수예요. 여러 반이 신청하면 이 숫자가 적은 반이 먼저이고, 수업 시간과 점심시간은 따로 셈해요.</p></div>`;
@@ -1112,7 +1166,7 @@ function registerForm(){
     <button class="pri" data-act="rg-go">등록하고 들어가기</button> ${DEMO?`<button data-act="demo-back">뒤로</button>`:`<button data-act="to-code">다른 학교</button>`}<div id="err" class="err"></div>`;
 }
 function showErr(t){ const e=document.getElementById('err'); if(e) e.textContent=t; else toast(t); }
-function login(t){ ME=t; saveMySchool(ui.code); if(S && (!ui.place || !S.places.some(p=>p.id===ui.place))) ui.place = S.places[0] && S.places[0].id; if(DEMO) safeSet('jjim:session', JSON.stringify({code:ui.code, id:t.id})); ui.view='board'; ui.loginStep='in'; ui.modal=null; if(ui.freshSetup){ ui.freshSetup=false; ui.view='setup'; ui.setupStep=0; } render(); }
+function login(t){ ME=t; setTimeout(gearOnTeacher,0); saveMySchool(ui.code); if(S && (!ui.place || !S.places.some(p=>p.id===ui.place))) ui.place = S.places[0] && S.places[0].id; if(DEMO) safeSet('jjim:session', JSON.stringify({code:ui.code, id:t.id})); ui.view='board'; ui.loginStep='in'; ui.modal=null; if(ui.freshSetup){ ui.freshSetup=false; ui.view='setup'; ui.setupStep=0; } render(); }
 
 /* ============================================================
    눌렀을 때
@@ -1130,7 +1184,11 @@ document.addEventListener('change', async e=>{
 document.addEventListener('click', async e=>{
   const b = e.target.closest('[data-act]'); if(!b) return;
   const a=b.dataset.act, k=b.dataset.k, id=b.dataset.id;
-  if(a==='close-bg'){ if(e.target===b){ ui.modal=null; renderModal(); } return; }
+  if(a==='close-bg'){ if(e.target===b){ if(ui.modal&&ui.modal.type==='tagreg') return; ui.modal=null; renderModal(); } return; }
+  if(/^(ge-tag|ge-untag|tr-|st-|k-on$|gr-save$)/.test(a)) return tagAct(a,b);
+  if(/^g-/.test(a)) return gearAct(a,b);
+  if(/^(ga-|ge-save$|gs-|gf-)/.test(a)) return gearAdminAct(a,b);
+  if(/^k-/.test(a)) return kioskAct(a,b);
   switch(a){
     case 'view': ui.view=b.dataset.v; ui.modal=null;
       if(ui.view==='inbox' && S.messages.some(m=>m.to===ME.id && !m.read)){
@@ -1293,19 +1351,692 @@ document.addEventListener('click', async e=>{
       const t=teacherOf(S,tid); if(t) login(t); else { ui.loginStep='loading'; render(); } break; }
   }
 });
+document.addEventListener('click', ()=>{ if(kioskOn() && ME) setTimeout(kioskFocus,0); });
 document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && (e.target.id==='kiosk-in' || e.target.id==='tagreg-in')){ e.preventDefault(); const v=e.target.value; e.target.value=''; if(e.target.id==='kiosk-in') kioskScan(v); else tagRegGot(v); return; }
   if(e.key==='Escape' && ui.modal){ ui.modal=null; renderModal(); }
   if(e.key==='Enter'){ const map={'in-code':'code-go'}; const a=map[e.target.id]; if(a){ const b=document.querySelector(`[data-act="${a}"]`); if(b) b.click(); } }
 });
+
+/* ============================================================
+   기구 빌리기·반납 (NFC 태그 / QR)
+   - 태그 주소: ?s={학교코드}&g={기구코드}
+   - 파이어베이스: jjim/{학교}/gear/{기구}, jjim/{학교}/loans/{기록}, jjim/{학교}/public/info
+   ============================================================ */
+const GEAR_DAY_END = '16:30';           // 하교 전 반납 시각(퇴근 전 점검 기준)
+const PURPOSES = ['수업','점심시간','쉬는 시간','방과후','기타'];
+const RETURN_STATES = [['ok','이상 없음'],['short','개수 모자람'],['broken','고장']];
+const GEAR_STATUS = {available:'창고에 있음', out:'빌려 감', check:'점검 필요'};
+function genGearId(){ const a='abcdefghjkmnpqrstuvwxyz23456789'; let c='g-'; for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; }
+function tagUrl(code, gid){ return location.origin + location.pathname + `?s=${encodeURIComponent(code)}&g=${encodeURIComponent(gid)}` + (DEMO?'&demo':''); }
+const toMinT = t => { const [a,b]=String(t||'0:0').split(':').map(Number); return a*60+b; };
+function todayAt(hm){ const d=now(); const [h,m]=hm.split(':').map(Number); const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m,0,0); return x; }
+function hmOf(iso){ const d=new Date(iso); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function whenLabel(iso){ if(!iso) return ''; const d=new Date(iso), t=now(); const same = d.toDateString()===t.toDateString(); return (same?'오늘 ':`${d.getMonth()+1}/${d.getDate()} `)+hmOf(iso); }
+function isLate(dueAt){ return dueAt && new Date(dueAt) < now(); }
+function loanWho(l){ return `${l.grade&&l.class?`${l.grade}-${l.class} `:''}${l.name||''}${l.who==='student'?' (학생)':''}`; }
+
+/* 학생에게 보여 줄 공개 정보: 학교 문서에서 필요한 것만 */
+function publicInfoFrom(s){
+  const L = lunchOf(s);
+  return { name:s.school.name, periods:s.school.periods, lunch:{after:L.after,start:L.start,end:L.end,off:L.off,grades:((s.school.lunch||{}).grades)||{}},
+           gear: Object.assign({studentOn:false, times:['lunch','break']}, s.school.gear||{}) };
+}
+/* 지금이 어떤 시간인지: period / lunch / break / none */
+function slotNow(info){
+  const t = now(), m = t.getHours()*60+t.getMinutes(), ps = (info.periods||[]).slice().sort((a,b)=>a.no-b.no), L = info.lunch||{};
+  if(t.getDay()===0 || t.getDay()===6) return {type:'none'};
+  if(L.start && !L.off && m>=toMinT(L.start) && m<toMinT(L.end)) return {type:'lunch', end:L.end};
+  for(let i=0;i<ps.length;i++){
+    const p=ps[i];
+    if(m>=toMinT(p.start) && m<toMinT(p.end)) return {type:'period', no:p.no, end:p.end};
+    const nx=ps[i+1];
+    if(nx && m>=toMinT(p.end) && m<toMinT(nx.start)) return {type:'break', next:nx.no, end:nx.start, nextEnd:nx.end};
+  }
+  return {type:'none'};
+}
+/* 반납 예정 고르기 (지난 시각은 빼고) */
+function dueOptions(info){
+  const sl = slotNow(info), opts=[], t=now();
+  if(sl.type==='period') opts.push({key:'period', label:`${sl.no}교시 끝 (${sl.end})`, at:todayAt(sl.end)});
+  else if(sl.type==='break') opts.push({key:'period', label:`${sl.next}교시 끝 (${sl.nextEnd})`, at:todayAt(sl.nextEnd)});
+  const L=info.lunch||{};
+  if(L.end && !L.off) opts.push({key:'lunch', label:`점심 끝 (${L.end})`, at:todayAt(L.end)});
+  opts.push({key:'day', label:`하교 전 (${GEAR_DAY_END})`, at:todayAt(GEAR_DAY_END)});
+  return opts.filter(o=>o.at>t).map(o=>({...o, iso:o.at.toISOString()}));
+}
+/* 학생이 지금 빌릴 수 있는지 */
+function studentCanBorrow(info, gear, prof, openLoans){
+  const g = (info && info.gear) || {};
+  if(!g.studentOn) return {ok:false, why:'우리 학교는 아직 학생 빌리기를 켜지 않았어요. 선생님께 말씀드려 주세요.'};
+  if(!gear.studentOk) return {ok:false, why:'이 기구는 선생님만 빌릴 수 있어요.'};
+  if(openLoans && openLoans.length) return {ok:false, why:`반납하지 않은 기구(${openLoans[0].gearName})가 있어요. 먼저 반납해 주세요.`};
+  const sl = slotNow(info), times = g.times||[];
+  if(sl.type==='lunch' && times.includes('lunch')){
+    const gr = (info.lunch.grades||{})[now().getDay()];
+    if(Array.isArray(gr) && gr.length && !gr.includes(Number(prof.grade))) return {ok:false, why:`오늘 점심시간은 ${gr.join('·')}학년만 빌릴 수 있어요.`};
+    return {ok:true, purpose:'점심시간', due:{label:`점심 끝 (${info.lunch.end})`, iso:todayAt(info.lunch.end).toISOString()}};
+  }
+  if(sl.type==='break' && times.includes('break')) return {ok:true, purpose:'쉬는 시간', due:{label:`${sl.next}교시 시작 전 (${sl.end})`, iso:todayAt(sl.end).toISOString()}};
+  const when = [times.includes('lunch')?'점심시간':'', times.includes('break')?'쉬는 시간':''].filter(Boolean).join('과 ');
+  return {ok:false, why: when ? `학생은 ${when}에만 빌릴 수 있어요.` : '지금은 학생이 빌릴 수 있는 시간이 아니에요.'};
+}
+/* 선생님: 지금(또는 15분 안에 시작하는) 내 찜! 예약 찾기 */
+function zzimSuggestion(s, me){
+  if(!s || !me) return null;
+  const t=now(), date=ymd(t), m=t.getHours()*60+t.getMinutes();
+  const rows = s.school.periods.slice();
+  const L=lunchOf(s); if(!L.off) rows.push({no:0,start:L.start,end:L.end});
+  for(const p of rows.sort((a,b)=>toMinT(a.start)-toMinT(b.start))){
+    if(!(m>=toMinT(p.start)-15 && m<toMinT(p.end))) continue;
+    for(const pl of s.places){
+      const i = slotInfo(s, pl.id, date, p.no, new Date(0));   // 지난 시간 판정 없이 상태만
+      let mine=false;
+      if(i.st==='pe' && (i.tt.teacherId===me.id)) mine=true;
+      if((i.st==='booked'||i.st==='rain') && (i.booking.teacherId===me.id || members(i.booking).includes(whoLabel(me)))) mine=true;
+      if(mine) return {zzimId:i.k, label:`${plabel(p.no)} ${pl.name}`, dueIso:todayAt(p.end).toISOString(), dueLabel:`${plabel(p.no)} 끝 (${p.end})`};
+    }
+  }
+  return null;
+}
+
+/* ---------- 기구 저장소: 체험(이 기기) ---------- */
+class LocalGearStore{
+  constructor(code){ this.code=code; this.key='jjim:gear:'+code; this.subs=[]; }
+  read(){ try{ return JSON.parse(safeGet(this.key)||'null') || {gear:{},loans:{},info:null}; }catch(e){ return {gear:{},loans:{},info:null}; } }
+  write(d){ safeSet(this.key, JSON.stringify(d)); this.subs.forEach(cb=>cb(this.openOf(d))); }
+  openOf(d){ return Object.values(d.loans).filter(l=>l.open); }
+  async getInfo(){ return S ? publicInfoFrom(S) : this.read().info; }
+  async setInfo(info){ const d=this.read(); d.info=info; this.write(d); }
+  async getGear(gid){ const g=this.read().gear[gid]; return g?{...g, id:gid}:null; }
+  async listGear(){ return Object.entries(this.read().gear).map(([id,g])=>({...g,id})); }
+  async saveGear(g){ const d=this.read(); const {id, ...rest}=g; d.gear[id]={...(d.gear[id]||{}), ...rest}; this.write(d); return {ok:true}; }
+  async deleteGear(gid){ const d=this.read(); delete d.gear[gid]; this.write(d); return {ok:true}; }
+  async borrow(gid, loan){
+    const d=this.read(), g=d.gear[gid];
+    if(!g) return {error:'기구를 찾을 수 없어요.'};
+    if(g.status!=='available') return {error: g.status==='out'?'방금 다른 사람이 빌려 갔어요.':'점검 중인 기구예요.'};
+    const id='l'+uid(); d.loans[id]={...loan, id, open:true};
+    Object.assign(g,{status:'out', loanId:id, borrower:loanWho(loan), borrowedAt:loan.borrowedAt, dueAt:loan.dueAt});
+    this.write(d); return {ok:true, loanId:id};
+  }
+  async giveBack(gid, ret){
+    const d=this.read(), g=d.gear[gid];
+    if(!g) return {error:'기구를 찾을 수 없어요.'};
+    if(g.status!=='out' || !g.loanId) return {error:'이미 반납된 기구예요.'};
+    const l=d.loans[g.loanId]; if(l) Object.assign(l,{...ret, open:false});
+    Object.assign(g,{status: ret.returnState==='ok'?'available':'check', loanId:'', borrower:'', borrowedAt:'', dueAt:'', lastReturn:{state:ret.returnState, note:ret.returnNote||'', by:ret.returnedBy, at:ret.returnedAt}});
+    this.write(d); return {ok:true};
+  }
+  async finishCheck(gid){ const d=this.read(), g=d.gear[gid]; if(!g) return {error:'기구를 찾을 수 없어요.'}; g.status='available'; this.write(d); return {ok:true}; }
+  async myOpenLoans(uidv){ return Object.values(this.read().loans).filter(l=>l.open && l.uid===uidv); }
+  async allLoans(){ return Object.values(this.read().loans).sort((a,b)=>a.borrowedAt<b.borrowedAt?1:-1); }
+  watchOpen(cb){ this.subs.push(cb); cb(this.openOf(this.read())); return ()=>{ this.subs=this.subs.filter(x=>x!==cb); }; }
+}
+
+/* ---------- 기구 저장소: 파이어베이스 ---------- */
+class FireGearStore{
+  constructor(code){ this.code=code; const db=firebase.firestore(); this.db=db; this.base=db.collection('jjim').doc(code); this.gearC=this.base.collection('gear'); this.loanC=this.base.collection('loans'); this.infoRef=this.base.collection('public').doc('info'); }
+  async getInfo(){ try{ const d=await this.infoRef.get(); return d.exists?d.data():null; }catch(e){ return null; } }
+  async setInfo(info){ try{ await this.infoRef.set(info); }catch(e){ console.warn(e); } }
+  async getGear(gid){ const d=await this.gearC.doc(gid).get(); return d.exists?{...d.data(), id:gid}:null; }
+  async listGear(){ const q=await this.gearC.get(); return q.docs.map(d=>({...d.data(), id:d.id})); }
+  async saveGear(g){ try{ const {id, ...rest}=g; await this.gearC.doc(id).set(rest,{merge:true}); return {ok:true}; }catch(e){ return {error:'저장하지 못했어요.'}; } }
+  async deleteGear(gid){ try{ await this.gearC.doc(gid).delete(); return {ok:true}; }catch(e){ return {error:'지우지 못했어요.'}; } }
+  async borrow(gid, loan){
+    let res={ok:true};
+    try{
+      await this.db.runTransaction(async tx=>{
+        const ref=this.gearC.doc(gid), d=await tx.get(ref);
+        if(!d.exists){ res={error:'기구를 찾을 수 없어요.'}; return; }
+        const g=d.data();
+        if(g.status!=='available'){ res={error: g.status==='out'?'방금 다른 사람이 빌려 갔어요.':'점검 중인 기구예요.'}; return; }
+        const lref=this.loanC.doc();
+        tx.set(lref, {...loan, open:true});
+        tx.update(ref, {status:'out', loanId:lref.id, borrower:loanWho(loan), borrowedAt:loan.borrowedAt, dueAt:loan.dueAt});
+        res={ok:true, loanId:lref.id};
+      });
+    }catch(e){ console.error(e); res={error:'빌리지 못했어요. 인터넷 연결을 확인해 주세요.'}; }
+    return res;
+  }
+  async giveBack(gid, ret){
+    let res={ok:true};
+    try{
+      await this.db.runTransaction(async tx=>{
+        const ref=this.gearC.doc(gid), d=await tx.get(ref);
+        if(!d.exists){ res={error:'기구를 찾을 수 없어요.'}; return; }
+        const g=d.data();
+        if(g.status!=='out' || !g.loanId){ res={error:'이미 반납된 기구예요.'}; return; }
+        tx.update(this.loanC.doc(g.loanId), {...ret, open:false});
+        tx.update(ref, {status: ret.returnState==='ok'?'available':'check', loanId:'', borrower:'', borrowedAt:'', dueAt:'', lastReturn:{state:ret.returnState, note:ret.returnNote||'', by:ret.returnedBy, at:ret.returnedAt}});
+      });
+    }catch(e){ console.error(e); res={error:'반납하지 못했어요. 인터넷 연결을 확인해 주세요.'}; }
+    return res;
+  }
+  async finishCheck(gid){ try{ await this.gearC.doc(gid).update({status:'available'}); return {ok:true}; }catch(e){ return {error:'저장하지 못했어요.'}; } }
+  async myOpenLoans(uidv){ try{ const q=await this.loanC.where('uid','==',uidv).where('open','==',true).get(); return q.docs.map(d=>({...d.data(), id:d.id})); }catch(e){ return []; } }
+  async allLoans(){ try{ const q=await this.loanC.orderBy('borrowedAt','desc').limit(1000).get(); return q.docs.map(d=>({...d.data(), id:d.id})); }catch(e){ console.warn(e); return []; } }
+  watchOpen(cb){ try{ return this.loanC.where('open','==',true).onSnapshot(q=>cb(q.docs.map(d=>({...d.data(), id:d.id}))), ()=>cb([])); }catch(e){ cb([]); return ()=>{}; } }
+}
+
+let GS=null, GS_CODE=null, OPEN_LOANS=[], openUnsub=null, infoSig='';
+function gearStore(code){ code = code || ui.code; if(!GS || GS_CODE!==code){ GS = DEMO ? new LocalGearStore(code) : new FireGearStore(code); GS_CODE=code; } return GS; }
+/* 선생님이 들어오면: 빌려 간 기구를 실시간으로 받고, 체육 선생님이면 공개 정보를 맞춰 둠 */
+function gearOnTeacher(){
+  if(!ME || !ui.code) return;
+  const gs=gearStore(ui.code);
+  if(!openUnsub){ openUnsub = gs.watchOpen(list=>{ OPEN_LOANS=list; if(!ui.gear && ME) render(); }); }
+  if(S && canManage(ME) && !DEMO){ const info=publicInfoFrom(S), sig=JSON.stringify(info); if(sig!==infoSig){ infoSig=sig; gs.setInfo(info); } }
+}
+function gearOnState(){
+  if(G.as==='teacher' && G.step==='wait-school' && S){
+    const t = DEMO ? ME : teacherOf(S, AUTH && AUTH.uid);
+    if(!t){ G.step='notmember'; render(); return; }
+    ME=t; G.step='loading'; render(); gearLoad(); return;
+  }
+  render();
+}
+function demoGearSeed(){
+  const k='jjim:gear:demo'; if(safeGet(k)) return;
+  const t=now().toISOString();
+  safeSet(k, JSON.stringify({info:null, loans:{}, students:{
+      s1:{grade:5,class:2,number:3,name:'김하늘',tagUid:'04A1B2C3'}, s2:{grade:5,class:2,number:7,name:'이바다',tagUid:''}, s3:{grade:6,class:1,number:1,name:'박구름',tagUid:''}},
+    gear:{
+      'g-demo01':{name:'피구공 바구니', count:10, place:'체육 창고 1번 선반', status:'available', loanId:'', studentOk:true, memo:'', tagUid:'04D5E6F7'},
+      'g-demo02':{name:'줄넘기 20개 묶음', count:20, place:'체육 창고 2번 선반', status:'available', loanId:'', studentOk:true, memo:'', tagUid:'04102030'},
+      'g-demo03':{name:'배드민턴 라켓 바구니', count:8, place:'체육 창고 3번 선반', status:'check', loanId:'', studentOk:false, memo:'', tagUid:'', lastReturn:{state:'broken', note:'라켓 줄 2개 끊어짐', by:'5-1 한구름 선생님', at:t}}
+    }}));
+}
+function gearNamesFor(zzimId){ return OPEN_LOANS.filter(l=>l.zzimId===zzimId).map(l=>l.gearName); }
+
+/* ---------- 태그를 찍었을 때 화면 ---------- */
+const G = { code:null, gid:null, gear:null, info:null, mine:[], step:'loading', done:null, pickWith:null, purpose:'수업', due:null, retState:'ok' };
+function studentProfile(){ try{ return JSON.parse(safeGet('jjim:student')||'null'); }catch(e){ return null; } }
+function demoAnonUid(){ let u=safeGet('jjim:anon'); if(!u){ u='anon_'+uid(); safeSet('jjim:anon',u); } return u; }
+function gearActor(){
+  if(G.as==='teacher' && ME) return {who:'teacher', uid: DEMO?ME.id:AUTH.uid, grade: gradeOf(ME)?String(gradeOf(ME)):'', class: ME.cls&&ME.cls.includes('-')?ME.cls.split('-')[1]:'', name: ME.name};
+  const p=studentProfile()||{}; return {who:'student', uid: DEMO?demoAnonUid():(AUTH&&AUTH.uid), grade:String(p.grade||''), class:String(p.class||''), name:p.name||''};
+}
+async function gearLoad(){
+  const gs=gearStore(G.code);
+  G.gear = await gs.getGear(G.gid);
+  G.info = await gs.getInfo();
+  if(G.as==='student'){ const a=gearActor(); G.mine = a.uid ? await gs.myOpenLoans(a.uid) : []; }
+  if(!G.gear){ G.step='missing'; render(); return; }
+  if(G.as==='student' && !studentProfile()){ G.step='profile'; render(); return; }
+  G.step = 'gear';
+  if(G.as==='teacher'){
+    const sug = zzimSuggestion(S, ME); G.sug=sug; G.useSug = !!sug;
+    const opts = dueOptions(G.info || (S?publicInfoFrom(S):{periods:[]})); G.due = sug ? sug.dueIso : (opts[0]&&opts[0].iso);
+    G.purpose = '수업';
+  }
+  G.retState='ok';
+  render();
+}
+function renderGearPage(){
+  const head = `<header class="top"><div class="wrap"><span class="logo"><img src="icons/mark-96.png" alt="" class="logo-mark">찜<b>!</b></span><span class="school">${esc((G.info&&G.info.name)||(S&&S.school.name)||'')} 기구</span>${DEMO?'<span class="beta">체험</span>':''}</div></header>`;
+  let b='';
+  if(G.step==='loading' || G.step==='wait-school' || (G.step==='gear' && !G.gear)) b=`<div class="card"><p>불러오는 중...</p></div>`;
+  else if(G.step==='who'){
+    b=`<div class="card gearcard"><h2>누가 빌리나요?</h2>
+      <button class="bigbtn" data-act="g-as" data-as="student">학생이에요</button>
+      <button class="bigbtn sub" data-act="g-as" data-as="teacher">선생님이에요 (구글 로그인)</button>
+      <p class="muted">학생은 학년·반·이름만 적으면 돼요. 이 기기에 기억해 두어 다음부터는 바로 넘어가요.</p></div>`;
+  } else if(G.step==='demo-teacher'){
+    b=`<div class="card"><h2>체험 모드: 선생님 고르기</h2><div class="tlist">${S.teachers.map(t=>teacherBtn(t,'g-demo-as')).join('')}</div></div>`;
+  } else if(G.step==='profile'){
+    const p=studentProfile()||{};
+    b=`<div class="card gearcard"><h2>학년·반·이름을 적어 주세요</h2>
+      <div class="row" style="margin-bottom:10px">
+        <span class="field" style="margin:0"><label>학년</label><select id="sp-grade">${[1,2,3,4,5,6].map(g=>`<option ${String(p.grade)===String(g)?'selected':''}>${g}</option>`).join('')}</select></span>
+        <span class="field" style="margin:0"><label>반</label><input id="sp-class" inputmode="numeric" maxlength="2" style="width:80px" value="${esc(p.class||'')}"></span>
+      </div>
+      <div class="field"><label>이름</label><input id="sp-name" value="${esc(p.name||'')}"></div>
+      <button class="bigbtn" data-act="g-profile">다음</button></div>`;
+  } else if(G.step==='notmember'){
+    b=`<div class="card gearcard"><h2>이 학교 선생님으로 등록되어 있지 않아요</h2><p class="muted">찜!에서 먼저 선생님 등록을 해 주세요.</p>
+      <a class="bigbtn" href="${esc(location.pathname+'?school='+encodeURIComponent(G.code))}">찜!에서 등록하기</a></div>`;
+  } else if(G.step==='missing'){
+    b=`<div class="card gearcard"><h2>기구를 찾을 수 없어요</h2><p class="muted">태그가 바뀌었거나 지워진 기구예요. 체육 선생님께 알려 주세요.</p></div>`;
+  } else if(G.step==='done'){
+    b=`<div class="card gearcard done"><h2>${esc(G.done.title)}</h2><p>${esc(G.done.text)}</p>${G.done.warn?`<p class="lunch-note">${esc(G.done.warn)}</p>`:''}
+      <button class="bigbtn sub" data-act="g-reload">기구 화면으로</button></div>`;
+  } else {
+    const g=G.gear, info=G.info||(S?publicInfoFrom(S):{periods:[]});
+    b=`<div class="card gearcard"><div class="gearhead"><span class="gst gst-${g.status}">${GEAR_STATUS[g.status]||''}</span><h1>${esc(g.name)}</h1>
+       <p class="muted">${g.count?esc(g.count)+'개 · ':''}${esc(g.place||'')}</p></div>`;
+    const me=gearActor();
+    b+=`<p class="whoami">${me.who==='student'?`${esc(me.grade)}학년 ${esc(me.class)}반 ${esc(me.name)}`:`${esc(me.name)} 선생님`} <button class="ghost small" data-act="g-switch">${me.who==='student'?'다른 학생이에요':'바꾸기'}</button></p>`;
+    if(g.status==='available'){
+      if(me.who==='student'){
+        const c=studentCanBorrow(info, g, me, G.mine);
+        if(c.ok){ G.stuPlan=c; b+=`<p>용도: <b>${esc(c.purpose)}</b> · 반납: <b>${esc(c.due.label)}</b></p><button class="bigbtn" data-act="g-borrow">빌리기</button>`; }
+        else b+=`<p class="lunch-note">${esc(c.why)}</p>`;
+      } else {
+        const opts=dueOptions(info);
+        if(G.sug) b+=`<label class="sugbox"><input type="checkbox" id="g-sug" ${G.useSug?'checked':''}> <b>${esc(G.sug.label)} 수업용</b>으로 빌릴까요? <span class="muted">(찜! 예약과 이어 둬요)</span></label>`;
+        b+=`<div class="chipline"><span class="muted">용도</span>${PURPOSES.map(p=>`<button class="chip ${G.purpose===p?'on':''}" data-act="g-purpose" data-v="${p}">${p}</button>`).join('')}</div>`;
+        const dueList = (G.sug && G.useSug) ? [{iso:G.sug.dueIso,label:G.sug.dueLabel}, ...opts.filter(o=>o.iso!==G.sug.dueIso)] : opts;
+        b+=`<div class="chipline"><span class="muted">반납 예정</span>${dueList.map(o=>`<button class="chip ${G.due===o.iso?'on':''}" data-act="g-due" data-v="${esc(o.iso)}">${esc(o.label)}</button>`).join('')||'<span class="muted">오늘 반납 시간이 모두 지났어요. 내일 하교 전으로 잡혀요.</span>'}</div>`;
+        b+=`<button class="bigbtn" data-act="g-borrow">빌리기</button>`;
+      }
+    } else if(g.status==='out'){
+      b+=`<div class="outinfo"><p><b>${esc(g.borrower||'')}</b> 님이 ${esc(whenLabel(g.borrowedAt))}에 빌려 갔어요.</p>
+          <p>반납 예정: <b class="${isLate(g.dueAt)?'late':''}">${esc(whenLabel(g.dueAt))}${isLate(g.dueAt)?' · 반납 시간 지남':''}</b></p></div>
+        <div class="chipline"><span class="muted">상태</span>${RETURN_STATES.map(([k,l])=>`<button class="chip ${G.retState===k?'on':''} ${k!=='ok'?'warnchip':''}" data-act="g-state" data-v="${k}">${l}</button>`).join('')}</div>
+        ${G.retState!=='ok'?`<div class="field"><input id="g-note" placeholder="한 줄 메모 (예: 공 2개 바람 빠짐)"></div>`:''}
+        <button class="bigbtn" data-act="g-return">반납</button><p class="muted">물건을 들고 있는 사람 누구나 반납할 수 있어요.</p>`;
+    } else {
+      const lr=g.lastReturn||{};
+      b+=`<p class="lunch-note">점검 중이에요. 체육 선생님이 '점검 끝'을 누르면 다시 빌릴 수 있어요.${lr.state?`<br><span class="muted">${lr.state==='broken'?'고장':'개수 모자람'} 신고${lr.note?' · '+esc(lr.note):''}</span>`:''}</p>`;
+      if(me.who==='teacher' && ME && canManage(ME)) b+=`<button class="bigbtn" data-act="g-checkdone">점검 끝</button>`;
+    }
+    b+=`</div>`;
+  }
+  return head + `<main class="wrap gearwrap">${b}${G.as==='teacher'&&ME?`<p style="text-align:center"><a href="${esc(location.pathname+(DEMO?'?demo':''))}">찜! 예약판으로</a></p>`:''}</main><footer>찜! ${VERSION} · 음악적체육인</footer>`;
+}
+async function gearAct(a, b){
+  const gs=gearStore(G.code);
+  switch(a){
+    case 'g-as':
+      if(b.dataset.as==='student'){
+        G.as='student';
+        if(!DEMO){ try{ if(!(AUTH && AUTH.isAnonymous)) await firebase.auth().signInAnonymously(); }catch(e){ toast('들어가지 못했어요. 체육 선생님께 학생 빌리기 설정을 확인해 달라고 해 주세요.'); return; } }
+        if(!studentProfile()){ G.step='profile'; render(); return; }
+        G.step='loading'; render(); await gearLoad();
+      } else {
+        G.as='teacher';
+        if(DEMO){ G.step='demo-teacher'; render(); return; }
+        await googleSignIn();
+      }
+      return;
+    case 'g-demo-as': { const t=teacherOf(S,b.dataset.id); if(t){ ME=t; G.as='teacher'; G.step='loading'; render(); await gearLoad(); } return; }
+    case 'g-profile': {
+      const grade=document.getElementById('sp-grade').value, cls=document.getElementById('sp-class').value.trim(), name=document.getElementById('sp-name').value.trim();
+      if(!/^\d{1,2}$/.test(cls)) return toast('반은 숫자로 적어 주세요.');
+      if(!name) return toast('이름을 적어 주세요.');
+      safeSet('jjim:student', JSON.stringify({grade, class:String(Number(cls)), name}));
+      G.step='loading'; render(); await gearLoad(); return; }
+    case 'g-switch':
+      if(G.as==='student'){ G.step='profile'; render(); }
+      else { G.step = DEMO ? 'demo-teacher' : 'who'; render(); }
+      return;
+    case 'g-purpose': G.purpose=b.dataset.v; render(); return;
+    case 'g-due': G.due=b.dataset.v; render(); return;
+    case 'g-state': G.retState=b.dataset.v; render(); return;
+    case 'g-reload': G.step='loading'; render(); await gearLoad(); return;
+    case 'g-borrow': {
+      const me=gearActor(), g=G.gear, t=now().toISOString();
+      let loan;
+      if(me.who==='student'){
+        const c=studentCanBorrow(G.info, g, me, await gs.myOpenLoans(me.uid)); if(!c.ok){ toast(c.why); G.step='loading'; await gearLoad(); return; }
+        loan={gearId:g.id, gearName:g.name, ...me, purpose:c.purpose, zzimId:'', dueAt:c.due.iso, borrowedAt:t, returnedAt:'', returnedBy:'', returnState:'', returnNote:'', via:'phone'};
+      } else {
+        const sugOn = G.sug && document.getElementById('g-sug') ? document.getElementById('g-sug').checked : false;
+        let due = G.due; if(!due){ const d=new Date(now()); d.setDate(d.getDate()+1); const [h,m]=GEAR_DAY_END.split(':').map(Number); d.setHours(h,m,0,0); due=d.toISOString(); }
+        loan={gearId:g.id, gearName:g.name, ...me, purpose:G.purpose, zzimId: sugOn?G.sug.zzimId:'', dueAt:due, borrowedAt:t, returnedAt:'', returnedBy:'', returnState:'', returnNote:'', via:'phone'};
+      }
+      const r=await gs.borrow(g.id, loan);
+      if(r.error){ toast(r.error); G.step='loading'; render(); await gearLoad(); return; }
+      G.done={title:'빌렸어요', text:`${g.name} · 반납 예정 ${whenLabel(loan.dueAt)}. 다 쓰면 태그를 다시 찍고 [반납]을 눌러 주세요.`};
+      G.step='done'; render(); return; }
+    case 'g-return': {
+      const me=gearActor(), g=G.gear, st=G.retState, noteEl=document.getElementById('g-note');
+      const ret={returnedAt:now().toISOString(), returnedBy: me.who==='student'?`${me.grade}-${me.class} ${me.name}`:`${me.name} 선생님`, returnState:st, returnNote: noteEl?noteEl.value.trim():''};
+      const r=await gs.giveBack(g.id, ret);
+      if(r.error){ toast(r.error); G.step='loading'; render(); await gearLoad(); return; }
+      G.done={title:'반납했어요', text:`${g.name} 반납이 끝났어요. 제자리에 놓아 주세요.`, warn: st!=='ok' ? '신고해 주어 고마워요. 체육 선생님이 점검한 뒤 다시 빌릴 수 있어요.' : ''};
+      G.step='done'; render(); return; }
+    case 'g-checkdone': { const r=await gs.finishCheck(G.gid); if(r.error) return toast(r.error); toast('점검 끝. 다시 빌릴 수 있어요.'); G.step='loading'; render(); await gearLoad(); return; }
+  }
+}
+document.addEventListener('change', e=>{ if(e.target.id==='g-sug'){ G.useSug=e.target.checked; if(G.useSug && G.sug){ G.due=G.sug.dueIso; G.purpose='수업'; } render(); } });
+
+/* ---------- 체육 선생님: 기구 창고 ---------- */
+const GA = { gear:[], loans:[], loaded:false, filter:{date:'', cls:'', gear:''}, edit:null };
+async function gearAdminLoad(){ const gs=gearStore(ui.code); GA.gear=(await gs.listGear()).sort((a,b)=>a.name<b.name?-1:1); GA.loans=await gs.allLoans(); GA.loaded=true; render(); }
+function renderGearAdmin(){
+  if(!canManage(ME)) return `<div class="card">체육 선생님만 볼 수 있어요.</div>`;
+  if(!GA.loaded){ gearAdminLoad(); return `<div class="card">불러오는 중...</div>`; }
+  const g=GA.gear, cnt=k=>g.filter(x=>x.status===k).length;
+  const gs=Object.assign({studentOn:false,times:['lunch','break']}, S.school.gear||{});
+  const outs=g.filter(x=>x.status==='out').sort((a,b)=>(isLate(b.dueAt)-isLate(a.dueAt)) || (a.dueAt<b.dueAt?-1:1));
+  const checks=g.filter(x=>x.status==='check');
+  const dayEnd=todayAt(GEAR_DAY_END);
+  let h=`<div class="card"><h2>기구 창고</h2><div class="gsum"><span><b>${cnt('available')}</b>창고에 있음</span><span><b>${cnt('out')}</b>빌려 감</span><span class="${checks.length?'warn':''}"><b>${checks.length}</b>점검 필요</span></div>
+    <div class="row"><button class="pri" data-act="ga-new">기구 등록</button><button data-act="ga-labels" ${g.length?'':'disabled'}>라벨 인쇄</button><button data-act="ga-reload">새로 불러오기</button></div></div>`;
+  h+=`<div class="card"><h2>빌려 간 기구 (${outs.length})</h2>${outs.length?`<ul class="list">${outs.map(x=>`<li class="${isLate(x.dueAt)?'lateRow':''}"><b>${esc(x.name)}</b><span class="muted">${esc(x.borrower||'')} · ${esc(whenLabel(x.borrowedAt))}</span><span class="sp"></span><span class="${isLate(x.dueAt)?'late':''}">반납 ${esc(whenLabel(x.dueAt))}${isLate(x.dueAt)?' · 늦음':''}</span></li>`).join('')}</ul>`:'<p class="muted">없어요.</p>'}
+    <h3>하교 전 점검 (${GEAR_DAY_END}까지)</h3>${outs.length?`<p class="${now()>=dayEnd?'late':''}">아직 안 돌아온 기구: ${outs.map(x=>esc(x.name)).join(', ')}</p>`:'<p class="muted">모두 돌아왔어요.</p>'}</div>`;
+  h+=`<div class="card"><h2>점검 필요 (${checks.length})</h2>${checks.length?`<ul class="list">${checks.map(x=>{ const lr=x.lastReturn||{}; return `<li><b>${esc(x.name)}</b><span class="muted">${lr.state==='broken'?'고장':lr.state==='short'?'개수 모자람':''}${lr.note?' · '+esc(lr.note):''}${lr.by?' · '+esc(lr.by):''}</span><span class="sp"></span><button class="small pri" data-act="ga-checkdone" data-id="${x.id}">점검 끝</button></li>`; }).join('')}</ul>`:'<p class="muted">없어요.</p>'}</div>`;
+  h+=`<div class="card"><h2>기구 목록 (${g.length})</h2>${g.length?`<div class="gearlist">${g.map(x=>`<div class="gitem"><div><b>${esc(x.name)}</b> <span class="gst gst-${x.status}">${GEAR_STATUS[x.status]}</span><br><span class="muted">${x.count?esc(x.count)+'개 · ':''}${esc(x.place||'')}${x.studentOk?' · 학생 빌리기 가능':' · 선생님만'}</span>${x.memo?`<br><span class="muted small">${esc(x.memo)}</span>`:''}</div>
+      <div class="row"><button class="small" data-act="ga-tag" data-id="${x.id}">태그·QR</button><button class="small" data-act="ga-edit" data-id="${x.id}">수정</button><button class="small warn" data-act="ga-del" data-id="${x.id}">삭제</button></div></div>`).join('')}</div>`:'<p class="muted">아직 등록한 기구가 없어요. \'기구 등록\'으로 바구니·묶음을 하나씩 넣어 주세요.</p>'}</div>`;
+  h+=`<div class="card"><h2>학생 빌리기</h2><div class="row"><label><input type="checkbox" id="gs-on" ${gs.studentOn?'checked':''}> 학생도 빌릴 수 있게 하기</label></div>
+    <div class="row" style="margin-top:6px"><span class="muted">학생이 빌릴 수 있는 시간</span><label><input type="checkbox" id="gs-lunch" ${gs.times.includes('lunch')?'checked':''}> 점심시간</label><label><input type="checkbox" id="gs-break" ${gs.times.includes('break')?'checked':''}> 쉬는 시간</label></div>
+    <p class="muted">점심시간에 빌릴 수 있는 학년은 설정의 '점심시간 요일별 신청 학년'과 똑같이 맞춰져요. 학생은 한 번에 하나만 빌릴 수 있어요.</p>
+    <button class="pri" data-act="gs-save">저장</button></div>`;
+  // 기록
+  const f=GA.filter, ls=GA.loans.filter(l=>(!f.date || (l.borrowedAt||'').slice(0,10)===f.date) && (!f.cls || `${l.grade}-${l.class}`===f.cls) && (!f.gear || l.gearId===f.gear));
+  const month=ymd(now()).slice(0,7), top={}; GA.loans.filter(l=>(l.borrowedAt||'').startsWith(month)).forEach(l=>top[l.gearName]=(top[l.gearName]||0)+1);
+  const tops=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const bad=GA.loans.filter(l=>l.returnState==='short'||l.returnState==='broken').slice(0,20);
+  h+=`<div class="card"><h2>빌리기 기록</h2>
+    <div class="row"><input type="date" id="gf-date" value="${esc(f.date)}"><select id="gf-cls"><option value="">모든 반</option>${S.school.classes.map(c=>`<option ${f.cls===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <select id="gf-gear"><option value="">모든 기구</option>${g.map(x=>`<option value="${x.id}" ${f.gear===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button data-act="gf-apply">거르기</button></div>
+    ${ls.length?`<ul class="list">${ls.slice(0,100).map(l=>`<li><span class="muted">${esc(whenLabel(l.borrowedAt))}</span><b>${esc(l.gearName)}</b><span>${esc(loanWho(l))}</span><span class="muted">${esc(l.purpose||'')}</span><span class="sp"></span><span class="${l.open&&isLate(l.dueAt)?'late':'muted'}">${l.open?(isLate(l.dueAt)?'늦음':'빌려 감'):(l.returnState==='ok'?'반납':l.returnState==='broken'?'반납·고장':'반납·모자람')}</span></li>`).join('')}</ul>`:'<p class="muted">기록이 없어요.</p>'}
+    <h3>이번 달 많이 빌린 기구</h3>${tops.length?`<p>${tops.map(([n,c])=>`${esc(n)} ${c}회`).join(' · ')}</p>`:'<p class="muted">없어요.</p>'}
+    <h3>고장·모자람 신고</h3>${bad.length?`<ul class="list">${bad.map(l=>`<li><span class="muted">${esc(whenLabel(l.returnedAt))}</span><b>${esc(l.gearName)}</b><span>${l.returnState==='broken'?'고장':'개수 모자람'}${l.returnNote?' · '+esc(l.returnNote):''}</span><span class="muted">${esc(l.returnedBy||'')}</span></li>`).join('')}</ul>`:'<p class="muted">없어요.</p>'}</div>`;
+  const rm=readerMode();
+  h+=`<div class="card"><h2>창고 모드 (NFC 리더기)</h2><p class="muted">창고 앞 태블릿·노트북에 리더기를 연결해 두고, 이름표와 바구니를 찍어 빌리기·반납해요. 이 기기가 창고 전용 화면이 되고, 끌 때는 아래 비밀번호(또는 체육 선생님 구글 계정)가 필요해요.</p>
+    <div class="row"><input id="k-newpin" type="password" inputmode="numeric" maxlength="4" placeholder="끌 때 쓸 비밀번호 4자리" style="width:200px"><button class="pri" data-act="k-on">창고 모드 켜기</button></div>
+    <div class="row" style="margin-top:10px"><span class="muted">리더기 번호 방식</span><select id="gr-mode"><option value="auto" ${rm==='auto'?'selected':''}>자동으로 알아보기</option><option value="hex" ${rm==='hex'?'selected':''}>16진수 (예: 04A2B3C4)</option><option value="dec" ${rm==='dec'?'selected':''}>10진수 (예: 3306447812)</option></select><button data-act="gr-save">저장</button></div></div>`;
+  h+=renderStudentCards();
+  return h;
+}
+function gearEditModal(){
+  const x=GA.edit||{};
+  return `<h2>${x.id&&GA.gear.some(g=>g.id===x.id)?'기구 수정':'기구 등록'}</h2>
+    <div class="field"><label>이름 (바구니·묶음 하나)</label><input id="ge-name" value="${esc(x.name||'')}" placeholder="예: 피구공 바구니"></div>
+    <div class="row"><span class="field" style="margin:0"><label>들어 있는 개수</label><input id="ge-count" type="number" min="0" style="width:100px" value="${esc(x.count||'')}"></span>
+      <span class="field" style="margin:0;flex:1"><label>보관 장소</label><input id="ge-place" value="${esc(x.place||'')}" placeholder="예: 체육 창고 2번 선반"></span></div>
+    <label style="display:block;margin:10px 0"><input type="checkbox" id="ge-stu" ${x.studentOk?'checked':''}> 학생도 빌릴 수 있는 기구</label>
+    <div class="field"><label>메모</label><input id="ge-memo" value="${esc(x.memo||'')}"></div>
+    <div class="row"><span class="muted">창고 모드 태그: <b>${x.tagUid?esc(x.tagUid):'연결 안 됨'}</b></span><button class="small" data-act="ge-tag">태그 찍어서 연결</button>${x.tagUid?'<button class="small warn" data-act="ge-untag">연결 끊기</button>':''}</div>
+    <div class="acts"><button class="pri" data-act="ge-save">저장</button><button data-act="close">닫기</button></div>`;
+}
+function gearTagModal(x){
+  const url=tagUrl(ui.code, x.id);
+  return `<h2>${esc(x.name)} 태그</h2><div class="invite"><div class="qrbox">${qrImg(url,180)}</div><div class="invite-txt">
+    <p>NFC 태그에는 아래 주소를 'URL'로 기록하세요. ('NFC Tools' 같은 무료 앱 → 쓰기 → URL 기록 → 붙여 넣기)</p><p class="url">${esc(url)}</p>
+    <p class="muted">같은 주소의 QR을 태그 옆에 붙이면 NFC가 없는 폰으로도 열 수 있어요.</p>
+    <div class="row"><button class="pri" data-act="ga-copy" data-id="${x.id}">주소 복사</button></div></div></div>
+    <div class="acts"><button data-act="close">닫기</button></div>`;
+}
+function renderLabels(){
+  const g=GA.gear;
+  return `<div class="noprint card row"><div style="flex:1"><b>라벨 인쇄</b><br><span class="muted">A4 한 장에 10개씩 나와요. 잘라서 바구니에 태그와 함께 붙이세요.</span></div><button class="pri" data-act="ga-print">인쇄</button><button data-act="ga-back">기구 창고로</button></div>
+    <div class="labels">${g.map(x=>`<div class="label"><div class="ltxt"><b>${esc(x.name)}</b><span>${x.count?esc(x.count)+'개 · ':''}${esc(x.place||'')}</span><span class="lhow">찍거나 QR을 비춰 빌리기·반납</span><span class="lfoot">찜! 체육 기구</span></div>${qrImg(tagUrl(ui.code,x.id),110)}</div>`).join('')}</div>`;
+}
+async function gearAdminAct(a, b){
+  const gs=gearStore(ui.code), id=b.dataset.id;
+  switch(a){
+    case 'ga-reload': GA.loaded=false; render(); return;
+    case 'ga-new': GA.edit={id:genGearId(), status:'available', studentOk:true}; ui.modal={type:'gearedit'}; renderModal(); return;
+    case 'ga-edit': GA.edit={...GA.gear.find(x=>x.id===id)}; ui.modal={type:'gearedit'}; renderModal(); return;
+    case 'ge-save': {
+      const name=document.getElementById('ge-name').value.trim(); if(!name) return toast('이름을 넣어 주세요.');
+      const x={...GA.edit, name, count:Number(document.getElementById('ge-count').value)||0, place:document.getElementById('ge-place').value.trim(), studentOk:document.getElementById('ge-stu').checked, memo:document.getElementById('ge-memo').value.trim()};
+      if(!x.status) x.status='available'; if(x.loanId===undefined) x.loanId='';
+      const r=await gs.saveGear(x); if(r.error) return toast(r.error);
+      ui.modal=null; renderModal(); toast('저장했어요.'); await gearAdminLoad(); return; }
+    case 'ga-del': {
+      if(ui.confirmDel!==id){ ui.confirmDel=id; toast('한 번 더 누르면 이 기구를 지워요. 기록은 남아요.'); return; }
+      ui.confirmDel=null; const r=await gs.deleteGear(id); if(r.error) return toast(r.error); toast('지웠어요.'); await gearAdminLoad(); return; }
+    case 'ga-checkdone': { const r=await gs.finishCheck(id); if(r.error) return toast(r.error); toast('점검 끝. 다시 빌릴 수 있어요.'); await gearAdminLoad(); return; }
+    case 'ga-tag': ui.modal={type:'geartag', id}; renderModal(); return;
+    case 'ga-copy': await copyText(tagUrl(ui.code,id)); return;
+    case 'ga-labels': ui.view='labels'; render(); return;
+    case 'ga-back': ui.view='gear'; render(); return;
+    case 'ga-print': try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요.'); } return;
+    case 'gs-save': {
+      const on=document.getElementById('gs-on').checked, times=[document.getElementById('gs-lunch').checked?'lunch':'', document.getElementById('gs-break').checked?'break':''].filter(Boolean);
+      if(await act(s=>{ s.school.gear={...(s.school.gear||{}), studentOn:on, times}; })){ toast('저장했어요.'); if(DEMO) gearStore(ui.code).setInfo(publicInfoFrom(S)); }
+      return; }
+    case 'gf-apply': GA.filter={date:document.getElementById('gf-date').value, cls:document.getElementById('gf-cls').value, gear:document.getElementById('gf-gear').value}; render(); return;
+  }
+}
+
+/* ============================================================
+   창고 모드 (NFC 리더기: 키보드 방식 / 안드로이드 Web NFC)
+   ============================================================ */
+/* 태그 고유번호 맞추기: 대문자 16진수, 구분 기호 없음. 10진수·바이트 뒤집힘도 후보로 */
+function revBytes(h){ return h.length%2 ? h : h.match(/../g).reverse().join(''); }
+function decToHex(d){ try{ let h=BigInt(d).toString(16).toUpperCase(); if(h.length%2) h='0'+h; return h; }catch(e){ return ''; } }
+function uidCandidates(raw){
+  const s=String(raw||'').trim(); if(!s) return [];
+  const out=new Set();
+  const clean=s.replace(/[\s:\-]/g,'').toUpperCase();
+  if(/^[0-9A-F]+$/.test(clean)) out.add(clean);
+  if(/^\d+$/.test(s.replace(/[\s]/g,''))){ const h=decToHex(s.replace(/\s/g,'')); if(h) out.add(h); }
+  for(const x of [...out]) out.add(revBytes(x));
+  return [...out].filter(Boolean);
+}
+function normUid(raw, mode){
+  const s=String(raw||'').trim(), clean=s.replace(/[\s:\-]/g,'').toUpperCase();
+  mode = mode || 'auto';
+  const digits=/^\d+$/.test(clean), sep=/[:\-\s]/.test(s);
+  if(mode==='dec' || (mode==='auto' && digits && !sep && (clean.length===10 || clean.length>14))) return decToHex(clean);
+  return /^[0-9A-F]+$/.test(clean) ? clean : '';
+}
+function readerMode(){ return (S && S.school.gear && S.school.gear.reader) || 'auto'; }
+
+/* 저장소에 학생 이름표·태그 찾기 더하기 */
+Object.assign(LocalGearStore.prototype, {
+  async listStudents(){ return Object.entries(this.read().students||{}).map(([id,x])=>({...x,id})).sort((a,b)=>(a.grade-b.grade)||(a.class-b.class)||(a.number-b.number)); },
+  async saveStudent(x){ const d=this.read(); d.students=d.students||{}; const {id,...rest}=x; d.students[id]={...(d.students[id]||{}),...rest}; this.write(d); return {ok:true}; },
+  async deleteStudent(id){ const d=this.read(); if(d.students) delete d.students[id]; this.write(d); return {ok:true}; },
+  async findGearByUid(c){ const g=Object.entries(this.read().gear).find(([id,x])=>x.tagUid && c.includes(x.tagUid)); return g?{...g[1], id:g[0]}:null; },
+  async findStudentByUid(c){ const g=Object.entries(this.read().students||{}).find(([id,x])=>x.tagUid && c.includes(x.tagUid)); return g?{...g[1], id:g[0]}:null; }
+});
+Object.assign(FireGearStore.prototype, {
+  async listStudents(){ try{ const q=await this.base.collection('students').get(); return q.docs.map(d=>({...d.data(), id:d.id})).sort((a,b)=>(a.grade-b.grade)||(a.class-b.class)||(a.number-b.number)); }catch(e){ return []; } },
+  async saveStudent(x){ try{ const {id,...rest}=x; await this.base.collection('students').doc(id).set(rest,{merge:true}); return {ok:true}; }catch(e){ return {error:'저장하지 못했어요.'}; } },
+  async deleteStudent(id){ try{ await this.base.collection('students').doc(id).delete(); return {ok:true}; }catch(e){ return {error:'지우지 못했어요.'}; } },
+  async findGearByUid(c){ try{ const q=await this.gearC.where('tagUid','in',c.slice(0,10)).limit(1).get(); return q.empty?null:{...q.docs[0].data(), id:q.docs[0].id}; }catch(e){ return null; } },
+  async findStudentByUid(c){ try{ const q=await this.base.collection('students').where('tagUid','in',c.slice(0,10)).limit(1).get(); return q.empty?null:{...q.docs[0].data(), id:q.docs[0].id}; }catch(e){ return null; } }
+});
+/* 같은 태그가 이미 다른 기구·학생에 연결돼 있는지 */
+async function uidTaken(gs, uidv, exceptId){
+  const c=uidCandidates(uidv); const g=await gs.findGearByUid(c); if(g && g.id!==exceptId) return `이미 '${g.name}' 기구에 연결된 태그예요.`;
+  const s=await gs.findStudentByUid(c); if(s && s.id!==exceptId) return `이미 ${s.grade}-${s.class} ${s.name} 학생 이름표로 연결된 태그예요.`;
+  return '';
+}
+
+/* ---------- 창고 모드 상태 ---------- */
+const K = { step:'who', who:null, whoUntil:0, gear:null, purpose:'수업', due:null, retState:'ok', result:null, timer:null, students:[], pickGrade:'', pickClass:'', nfc:false, pin:'' };
+function kioskOn(){ try{ const k=JSON.parse(safeGet('jjim:kiosk')||'null'); return k && k.code===ui.code ? k : null; }catch(e){ return null; } }
+function kioskWhoValid(){ return K.who && Date.now() < K.whoUntil; }
+async function kioskStart(){ const gs=gearStore(ui.code); K.loaded=true; K.students=await gs.listStudents(); K.step='who'; K.who=null; render(); }
+function kioskReset(keepWho){
+  clearTimeout(K.timer);
+  if(keepWho && K.who){ K.whoUntil=Date.now()+10000; K.step='gear'; }
+  else { K.who=null; K.step='who'; }
+  K.gear=null; K.retState='ok'; render();
+  if(keepWho && K.who){ K.timer=setTimeout(()=>{ if(!kioskWhoValid() && K.step==='gear'){ K.who=null; K.step='who'; render(); } }, 10100); }
+}
+function kioskShow(title, text, kind, keepWho){
+  K.result={title, text, kind}; K.step='result'; render();
+  clearTimeout(K.timer); K.timer=setTimeout(()=>kioskReset(keepWho), 3000);
+}
+async function kioskScan(raw){
+  const gs=gearStore(ui.code), c=uidCandidates(raw);
+  if(!c.length) return;
+  if(K.step==='result'){ clearTimeout(K.timer); }
+  const st=await gs.findStudentByUid(c);
+  if(st){ K.who={who:'student', grade:String(st.grade), class:String(st.class), name:st.name}; K.whoUntil=Date.now()+10000; K.step='gear'; render(); return; }
+  const g=await gs.findGearByUid(c);
+  if(!g){ kioskShow('등록되지 않은 태그예요', '체육 선생님께 기구나 이름표 태그를 연결해 달라고 해 주세요.', 'bad', kioskWhoValid()); return; }
+  K.gear=g;
+  if(g.status==='out'){ K.step='return'; K.retState='ok'; render(); return; }
+  if(g.status==='check'){ kioskShow('점검 중인 기구예요', `${g.name} — 체육 선생님이 '점검 끝'을 누르면 다시 빌릴 수 있어요.`, 'bad', kioskWhoValid()); return; }
+  if(!kioskWhoValid()){ K.step='who'; K.who=null; K.pending=true; render(); return; }
+  kioskPrepareBorrow();
+}
+function kioskPrepareBorrow(){
+  const info=publicInfoFrom(S), sl=slotNow(info), opts=dueOptions(info);
+  K.purpose = K.who.who==='student' ? (sl.type==='lunch'?'점심시간':sl.type==='break'?'쉬는 시간':'수업') : '수업';
+  K.due = (sl.type==='lunch' && opts.find(o=>o.key==='lunch')) ? opts.find(o=>o.key==='lunch').iso : (opts[0]&&opts[0].iso);
+  if(K.who.who==='student' && !K.gear.studentOk){ kioskShow('선생님만 빌릴 수 있는 기구예요', `${K.gear.name}은(는) 학생이 빌릴 수 없게 되어 있어요.`, 'bad', true); return; }
+  K.step='borrow'; render();
+}
+function renderKiosk(){
+  const info=publicInfoFrom(S);
+  let b='';
+  const whoLine = K.who ? `<p class="kwho">${K.who.who==='student'?`${esc(K.who.grade)}학년 ${esc(K.who.class)}반 ${esc(K.who.name)}`:`${esc(K.who.name)} 선생님`}</p>` : '';
+  if(K.step==='who'){
+    const gs = K.students, grades=[...new Set(gs.map(x=>String(x.grade)))].sort();
+    const classes = K.pickGrade ? [...new Set(gs.filter(x=>String(x.grade)===K.pickGrade).map(x=>String(x.class)))].sort((a,b)=>a-b) : [];
+    const names = (K.pickGrade && K.pickClass) ? gs.filter(x=>String(x.grade)===K.pickGrade && String(x.class)===K.pickClass) : [];
+    b=`<h1>${K.pending?`${esc(K.gear?K.gear.name:'')} — 누가 빌리나요?`:'누가 빌리나요?'}</h1><p class="ksub">이름표를 찍거나 아래에서 골라 주세요. 반납은 바구니만 찍으면 돼요.</p>
+      ${gs.length?`<div class="krow">${grades.map(g=>`<button class="kchip ${K.pickGrade===g?'on':''}" data-act="k-grade" data-v="${g}">${g}학년</button>`).join('')}</div>
+      ${classes.length?`<div class="krow">${classes.map(c=>`<button class="kchip ${K.pickClass===c?'on':''}" data-act="k-class" data-v="${c}">${c}반</button>`).join('')}</div>`:''}
+      ${names.length?`<div class="krow">${names.map(x=>`<button class="kchip name" data-act="k-student" data-id="${x.id}">${x.number?esc(x.number)+'. ':''}${esc(x.name)}</button>`).join('')}</div>`:''}`
+      :`<div class="krow"><select id="k-g">${[1,2,3,4,5,6].map(g=>`<option>${g}</option>`).join('')}</select><span>학년</span><input id="k-c" inputmode="numeric" style="width:70px"><span>반</span><input id="k-n" placeholder="이름" style="width:140px"><button class="kchip" data-act="k-typed">확인</button></div>`}
+      <div class="krow"><button class="kchip teacher" data-act="k-teachers">선생님</button></div>`;
+    if(K.showTeachers) b+=`<div class="krow">${S.teachers.map(t=>`<button class="kchip name" data-act="k-teacher" data-id="${t.id}">${esc(t.name)}</button>`).join('')}</div>`;
+  } else if(K.step==='gear'){
+    const left=Math.max(0,Math.ceil((K.whoUntil-Date.now())/1000));
+    b=`${whoLine}<h1>바구니를 찍어 주세요</h1><p class="ksub">${left?`이어서 다른 바구니도 찍을 수 있어요 (${left}초)`:''}</p><button class="kchip" data-act="k-cancel">처음으로</button>`;
+  } else if(K.step==='borrow'){
+    const g=K.gear, opts=dueOptions(info);
+    b=`${whoLine}<h1>${esc(g.name)}</h1><p class="ksub">${g.count?esc(g.count)+'개 · ':''}${esc(g.place||'')}</p>
+      <div class="krow"><span>용도</span>${PURPOSES.map(p=>`<button class="kchip ${K.purpose===p?'on':''}" data-act="k-purpose" data-v="${p}">${p}</button>`).join('')}</div>
+      <div class="krow"><span>반납</span>${opts.map(o=>`<button class="kchip ${K.due===o.iso?'on':''}" data-act="k-due" data-v="${esc(o.iso)}">${esc(o.label)}</button>`).join('')}</div>
+      <button class="kbig" data-act="k-borrow">빌리기</button> <button class="kchip" data-act="k-cancel">처음으로</button>`;
+  } else if(K.step==='return'){
+    const g=K.gear;
+    b=`<h1>${esc(g.name)} 반납</h1><p class="ksub">${esc(g.borrower||'')} · ${esc(whenLabel(g.borrowedAt))}에 빌림${isLate(g.dueAt)?' · <span class="late">반납 시간 지남</span>':''}</p>
+      <div class="krow">${RETURN_STATES.map(([k,l])=>`<button class="kchip ${K.retState===k?'on':''}" data-act="k-state" data-v="${k}">${l}</button>`).join('')}</div>
+      ${K.retState!=='ok'?`<div class="krow"><input id="k-note" placeholder="한 줄 메모" style="flex:1"></div>`:''}
+      <button class="kbig" data-act="k-return">반납</button> <button class="kchip" data-act="k-cancel">처음으로</button>`;
+  } else if(K.step==='result'){
+    b=`<div class="kresult ${K.result.kind||''}"><h1>${esc(K.result.title)}</h1><p>${esc(K.result.text)}</p></div>`;
+  } else if(K.step==='exit'){
+    b=`<h1>창고 모드 끄기</h1><p class="ksub">체육 선생님 확인이 필요해요.</p>
+      <div class="krow"><input id="k-pin" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" style="width:180px"><button class="kchip" data-act="k-exit-pin">확인</button>${DEMO?'':'<button class="kchip" data-act="k-exit-google">구글 계정으로 확인</button>'}</div>
+      <button class="kchip" data-act="k-cancel">돌아가기</button>`;
+  }
+  const nfcBtn = ('NDEFReader' in window) && !K.nfc ? `<button class="small" data-act="k-nfc">안드로이드 NFC로 읽기</button>` : (K.nfc?'<span class="small">NFC 읽는 중</span>':'');
+  return `<div class="kiosk"><div class="kbar"><span class="logo"><img src="icons/mark-96.png" alt="" class="logo-mark">찜<b>!</b></span><span>${esc(S.school.name)} 창고 모드</span><span class="sp"></span>${nfcBtn}<button class="small" data-act="k-exit">창고 모드 끄기</button></div>
+    <div class="kbody">${b}</div><input id="kiosk-in" class="kiosk-in" autocomplete="off" aria-label="리더기 입력"></div>`;
+}
+function kioskFocus(){ const el=document.getElementById('kiosk-in'); const a=document.activeElement; if(el && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a!==el)) el.focus({preventScroll:true}); }
+async function kioskBorrow(){
+  const gs=gearStore(ui.code), w=K.who, g=K.gear, t=now().toISOString();
+  const due = K.due || (()=>{ const d=new Date(now()); d.setDate(d.getDate()+1); const [h,m]=GEAR_DAY_END.split(':').map(Number); d.setHours(h,m,0,0); return d.toISOString(); })();
+  const loan={gearId:g.id, gearName:g.name, who:w.who, uid: DEMO?ME.id:AUTH.uid, grade:w.grade||'', class:w.class||'', name:w.name, purpose:K.purpose, zzimId:'', dueAt:due, borrowedAt:t, returnedAt:'', returnedBy:'', returnState:'', returnNote:'', via:'reader'};
+  const r=await gs.borrow(g.id, loan);
+  if(r.error) return kioskShow('빌리지 못했어요', r.error, 'bad', true);
+  kioskShow('빌렸어요', `${g.name} · 반납 ${whenLabel(due)}`, 'good', true);
+}
+async function kioskReturn(){
+  const gs=gearStore(ui.code), g=K.gear, st=K.retState, n=document.getElementById('k-note');
+  const r=await gs.giveBack(g.id, {returnedAt:now().toISOString(), returnedBy:'창고 모드', returnState:st, returnNote:n?n.value.trim():''});
+  if(r.error) return kioskShow('반납하지 못했어요', r.error, 'bad', false);
+  kioskShow('반납했어요', st==='ok' ? `${g.name} 제자리에 놓아 주세요.` : `${g.name} — 신고 고마워요. 점검 뒤 다시 빌릴 수 있어요.`, 'good', kioskWhoValid());
+}
+async function kioskNfc(onUid){
+  try{ const r=new NDEFReader(); await r.scan(); r.onreading = ev => onUid(ev.serialNumber||''); return true; }
+  catch(e){ toast('NFC를 켜지 못했어요. 폰 설정에서 NFC를 켜 주세요.'); return false; }
+}
+async function kioskAct(a, b){
+  const gs=gearStore(ui.code);
+  switch(a){
+    case 'k-grade': K.pickGrade=b.dataset.v; K.pickClass=''; render(); return;
+    case 'k-class': K.pickClass=b.dataset.v; render(); return;
+    case 'k-student': { const x=K.students.find(s=>s.id===b.dataset.id); if(!x) return; K.who={who:'student', grade:String(x.grade), class:String(x.class), name:x.name}; break; }
+    case 'k-typed': { const g=document.getElementById('k-g').value, c=document.getElementById('k-c').value.trim(), n=document.getElementById('k-n').value.trim(); if(!/^\d{1,2}$/.test(c)||!n) return toast('반과 이름을 넣어 주세요.'); K.who={who:'student', grade:g, class:String(Number(c)), name:n}; break; }
+    case 'k-teachers': K.showTeachers=!K.showTeachers; render(); return;
+    case 'k-teacher': { const t=teacherOf(S,b.dataset.id); if(!t) return; K.who={who:'teacher', grade:gradeOf(t)?String(gradeOf(t)):'', class:t.cls&&t.cls.includes('-')?t.cls.split('-')[1]:'', name:t.name}; K.showTeachers=false; break; }
+    case 'k-purpose': K.purpose=b.dataset.v; render(); return;
+    case 'k-due': K.due=b.dataset.v; render(); return;
+    case 'k-state': K.retState=b.dataset.v; render(); return;
+    case 'k-borrow': await kioskBorrow(); return;
+    case 'k-return': await kioskReturn(); return;
+    case 'k-cancel': K.pending=false; kioskReset(false); return;
+    case 'k-exit': clearTimeout(K.timer); K.step='exit'; render(); setTimeout(()=>{ const p=document.getElementById('k-pin'); if(p) p.focus(); },0); return;
+    case 'k-exit-pin': { const k=kioskOn(), v=document.getElementById('k-pin').value; if(k && k.pin===hashStr('zzim-kiosk:'+v).toString(36)){ kioskOff(); } else toast('비밀번호가 맞지 않아요.'); return; }
+    case 'k-exit-google': {
+      try{ const pv=new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({prompt:'select_account'}); const r=await firebase.auth().signInWithPopup(pv); const t=teacherOf(S, r.user.uid); if(t && canManage(t)) kioskOff(); else toast('체육 선생님 계정이 아니에요.'); }
+      catch(e){ toast('확인하지 못했어요.'); } return; }
+    case 'k-nfc': { const ok=await kioskNfc(v=>kioskScan(v)); if(ok){ K.nfc=true; render(); } return; }
+  }
+  // 누가 정했으면: 기다리던 바구니가 있으면 바로 빌리기, 없으면 바구니 찍기
+  K.whoUntil=Date.now()+10000;
+  if(K.pending && K.gear){ K.pending=false; kioskPrepareBorrow(); } else { K.step='gear'; render(); }
+}
+function kioskOff(){ safeDel('jjim:kiosk'); clearTimeout(K.timer); ui.view='gear'; toast('창고 모드를 껐어요.'); render(); }
+
+/* ---------- 태그 연결 (기구·학생 이름표) ---------- */
+const TR = { target:null, nfc:false, queue:[], idx:0 };
+function tagRegModal(){
+  const t=TR.target; if(!t) return '';
+  const title = t.kind==='gear' ? `${esc(t.name)} 태그 연결` : `${esc(t.label)} 이름표 연결`;
+  return `<h2>${title}</h2><p>리더기에 태그를 갖다 대거나, 안드로이드 폰이면 'NFC로 읽기'를 누르고 찍어 주세요.</p>
+    <input id="tagreg-in" class="tagreg-in" autocomplete="off" placeholder="여기에 태그 번호가 들어와요">
+    ${t.kind==='student'&&TR.queue.length?`<p class="muted">${TR.idx+1} / ${TR.queue.length}번째 학생 · 찍으면 다음 학생으로 넘어가요</p>`:''}
+    <div class="acts">${('NDEFReader' in window)&&!TR.nfc?'<button data-act="tr-nfc">NFC로 읽기</button>':''}${t.kind==='student'&&TR.queue.length?'<button data-act="tr-skip">건너뛰기</button>':''}<button data-act="tr-close">닫기</button></div>`;
+}
+async function tagRegGot(raw){
+  const gs=gearStore(ui.code), t=TR.target; if(!t) return;
+  const u=normUid(raw, readerMode()); if(!u) return toast('태그 번호를 읽지 못했어요. 다시 찍어 주세요.');
+  const taken=await uidTaken(gs, u, t.id); if(taken) return toast(taken);
+  if(t.kind==='gear'){ GA.edit={...GA.edit, tagUid:u}; TR.target=null; ui.modal={type:'gearedit'}; renderModal(); toast('태그를 연결했어요. 저장을 눌러 주세요.'); return; }
+  const r=await gs.saveStudent({id:t.id, tagUid:u}); if(r.error) return toast(r.error);
+  toast(`${t.label} 이름표를 연결했어요.`);
+  await tagRegNext();
+}
+async function tagRegNext(){
+  TR.idx++;
+  if(TR.idx>=TR.queue.length){ TR.target=null; ui.modal=null; renderModal(); toast('이름표 연결을 마쳤어요.'); GS_students=await gearStore(ui.code).listStudents(); render(); return; }
+  const x=TR.queue[TR.idx]; TR.target={kind:'student', id:x.id, label:`${x.grade}-${x.class} ${x.number?x.number+'번 ':''}${x.name}`}; renderModal(); setTimeout(()=>{ const i=document.getElementById('tagreg-in'); if(i) i.focus(); },0);
+}
+let GS_students=null;
+function renderStudentCards(){
+  if(GS_students===null){ gearStore(ui.code).listStudents().then(l=>{ GS_students=l; render(); }); return `<div class="card"><h2>학생 이름표</h2><p class="muted">불러오는 중...</p></div>`; }
+  const l=GS_students, linked=l.filter(x=>x.tagUid).length;
+  return `<div class="card"><h2>학생 이름표 (창고 모드용)</h2><p class="muted">명렬표를 넣고 이름표 태그를 연결하면, 창고 모드에서 이름표를 찍어 누가 빌리는지 정해요. 학생 정보는 체육 선생님 화면에서만 보여요.</p>
+    <div class="field"><label>명렬표 붙여 넣기 (한 줄에 한 명: 학년 반 번호 이름 — 예: 5 2 3 김하늘)</label><textarea id="st-paste" rows="4" style="width:100%;font:inherit;border:2px solid #c9c6bc;border-radius:10px;padding:8px"></textarea></div>
+    <div class="row"><button data-act="st-add">명렬표 넣기</button><button class="pri" data-act="st-link" ${l.length?'':'disabled'}>이름표 차례로 연결</button><span class="muted">${l.length}명 · 연결 ${linked}명</span></div>
+    ${l.length?`<ul class="list">${l.slice(0,200).map(x=>`<li><b>${esc(x.grade)}-${esc(x.class)} ${x.number?esc(x.number)+'번':''} ${esc(x.name)}</b><span class="muted">${x.tagUid?'이름표 연결됨':'이름표 없음'}</span><span class="sp"></span><button class="small" data-act="st-one" data-id="${x.id}">연결</button><button class="small warn" data-act="st-del" data-id="${x.id}">빼기</button></li>`).join('')}</ul>`:''}</div>`;
+}
+async function tagAct(a, b){
+  const gs=gearStore(ui.code);
+  switch(a){
+    case 'ge-tag': TR.target={kind:'gear', id:GA.edit.id, name:document.getElementById('ge-name').value.trim()||'기구'};
+      GA.edit={...GA.edit, name:document.getElementById('ge-name').value.trim(), count:Number(document.getElementById('ge-count').value)||0, place:document.getElementById('ge-place').value.trim(), studentOk:document.getElementById('ge-stu').checked, memo:document.getElementById('ge-memo').value.trim()};
+      TR.queue=[]; ui.modal={type:'tagreg'}; renderModal(); setTimeout(()=>{ const i=document.getElementById('tagreg-in'); if(i) i.focus(); },0); return;
+    case 'ge-untag': GA.edit={...GA.edit, tagUid:''}; renderModal(); return;
+    case 'tr-close': if(TR.target && TR.target.kind==='gear'){ TR.target=null; ui.modal={type:'gearedit'}; } else { TR.target=null; ui.modal=null; GS_students=null; render(); } renderModal(); return;
+    case 'tr-skip': await tagRegNext(); return;
+    case 'tr-nfc': { const ok=await kioskNfc(v=>tagRegGot(v)); if(ok){ TR.nfc=true; renderModal(); } return; }
+    case 'st-add': {
+      const lines=document.getElementById('st-paste').value.split(/\n/).map(x=>x.trim()).filter(Boolean); let n=0;
+      for(const ln of lines){ const m=ln.match(/^(\d)\s*[-\s]\s*(\d{1,2})\s*[\s,]\s*(\d{1,2})?\s*[\s,]*\s*(.+)$/); if(!m) continue;
+        const r=await gs.saveStudent({id:'s'+uid(), grade:Number(m[1]), class:Number(m[2]), number:m[3]?Number(m[3]):0, name:m[4].trim()}); if(!r.error) n++; }
+      GS_students=null; toast(n?`${n}명을 넣었어요.`:'넣을 줄을 찾지 못했어요. "5 2 3 김하늘"처럼 적어 주세요.'); render(); return; }
+    case 'st-del': await gs.deleteStudent(b.dataset.id); GS_students=null; render(); return;
+    case 'st-link': case 'st-one': {
+      const l=GS_students||[]; TR.queue = a==='st-one' ? l.filter(x=>x.id===b.dataset.id) : l.filter(x=>!x.tagUid);
+      if(!TR.queue.length) return toast('이름표를 연결할 학생이 없어요.');
+      TR.idx=-1; ui.modal={type:'tagreg'}; await tagRegNext(); return; }
+    case 'k-on': {
+      const pin=document.getElementById('k-newpin').value.trim(); if(!/^\d{4}$/.test(pin)) return toast('끌 때 쓸 비밀번호 숫자 4자리를 넣어 주세요.');
+      safeSet('jjim:kiosk', JSON.stringify({code:ui.code, pin:hashStr('zzim-kiosk:'+pin).toString(36), at:Date.now()}));
+      ui.view='kiosk'; await kioskStart(); try{ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} return; }
+    case 'gr-save': { const v=document.getElementById('gr-mode').value; if(await act(s=>{ s.school.gear={...(s.school.gear||{}), reader:v}; })) toast('저장했어요.'); return; }
+  }
+}
 
 /* 1분마다: 마감 시각이 지나면 결과 정리 + 화면 새로 */
 setInterval(()=>{ if(S) onState(S); }, 60000);
 
 /* ---------- 시작 ---------- */
 (async function start(){
-  if(TEST_MODE){ window.__jjim = { setNow:iso=>{ TEST_NOW=iso; if(S) onState(S); }, get S(){return S;}, get ME(){return ME;}, A, slotInfo, resolveDue, deadlineOf, store:()=>store }; }
+  if(TEST_MODE){ window.__jjim = { get AUTH(){return AUTH;}, gstore:()=>gearStore(ui.gear?G.code:ui.code), uidCandidates, normUid, kioskScan, K, G, GA, setNow:iso=>{ TEST_NOW=iso; if(S) onState(S); }, get S(){return S;}, get ME(){return ME;}, A, slotInfo, resolveDue, deadlineOf, store:()=>store }; }
+  const gm = location.search.match(/[?&]s=([a-z0-9]{4,20})&g=(g-[a-z0-9]{4,12})/);
+  if(gm){ ui.gear=true; G.code=gm[1]; G.gid=gm[2]; ui.loginStep='gear'; }
   if(DEMO){
     const code='demo';
+    demoGearSeed();
+    if(ui.gear){
+      G.code='demo';
+      const ls0=new LocalStore(code); if(!(await ls0.exists())) await ls0.create(demoSchool());
+      await openSchool(code);
+      const sess0=JSON.parse(safeGet('jjim:session')||'null');
+      if(sess0 && S){ const t=teacherOf(S,sess0.id); if(t){ ME=t; G.as='teacher'; G.step='loading'; render(); await gearLoad(); return; } }
+      if(studentProfile()){ G.as='student'; G.step='loading'; render(); await gearLoad(); return; }
+      G.step='who'; render(); return;
+    }
     const ls = new LocalStore(code);
     if(!(await ls.exists())) await ls.create(demoSchool());
     ui.loginStep='pick';
@@ -1316,10 +2047,16 @@ setInterval(()=>{ if(S) onState(S); }, 60000);
   }
   { const m = location.search.match(/[?&]school=([a-z0-9]{4,20})/);
     if(m){ safeSet('jjim:lastcode', m[1]); ui.inviteCode=m[1]; try{ history.replaceState(null,'',location.pathname); }catch(e){} } }
-  ui.loginStep='boot'; render();
+  if(!ui.gear){ ui.loginStep='boot'; render(); } else { G.step='loading'; render(); }
   try{ await initFirebase(); }catch(e){ document.getElementById('app').innerHTML='<div class="wrap"><div class="card">파이어베이스에 연결하지 못했어요. 인터넷 연결이나 설정을 확인해 주세요.</div></div>'; return; }
   firebase.auth().onAuthStateChanged(async user=>{
     AUTH = user || null;
+    if(ui.gear){
+      if(!user){ G.step='who'; render(); return; }
+      if(user.isAnonymous){ G.as='student'; if(!studentProfile()){ G.step='profile'; render(); return; } G.step='loading'; render(); await gearLoad(); return; }
+      G.as='teacher'; G.step='wait-school'; render(); await openSchool(G.code); return;
+    }
+    if(user && user.isAnonymous){ AUTH=null; ME=null; S=null; ui.loginStep='signin'; render(); return; }
     if(!user){ ME=null; S=null; ui.loginStep='signin'; render(); return; }
     if(ME) return;
     const last = safeGet('jjim:lastcode');

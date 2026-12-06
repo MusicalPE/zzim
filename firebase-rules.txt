@@ -1,25 +1,39 @@
-찜! 체육 공간 예약판 - 파이어베이스 설정 안내 (1.8.1부터: 계정별 학교 기억 규칙 추가)
-
-1. 파이어베이스 콘솔에서 새 프로젝트를 만들고 웹 앱을 추가합니다.
-2. Authentication > 로그인 방법 > 'Google'을 사용 설정합니다.
-   (예전 안내의 '익명' 로그인은 이제 쓰지 않으니 켜지 않아도 됩니다.)
-3. Authentication > 설정 > 승인된 도메인에 앱을 올릴 주소를 더합니다.
-   예: musicalpe.github.io
-4. Firestore Database를 만들고, 규칙 탭에 아래 내용을 붙여 넣고 게시합니다.
-5. 웹 앱 설정(apiKey 등)을 index.html 맨 위 FIREBASE_CONFIG 자리에 붙여 넣습니다.
-
----------- 여기부터 규칙 ----------
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isGoogle() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function signedIn() { return request.auth != null; }
+
     match /jjimUsers/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if isGoogle() && request.auth.uid == uid;
     }
+
     match /jjim/{schoolCode} {
-      allow read, write: if request.auth != null
-                         && request.auth.token.firebase.sign_in_provider == 'google.com'
-                         && schoolCode.matches('^[a-z0-9]{4,20}$');
+      allow read, write: if isGoogle() && schoolCode.matches('^[a-z0-9]{4,20}$');
+
+      match /public/{docId} {
+        allow read: if signedIn();
+        allow write: if isGoogle();
+      }
+
+      match /gear/{gearId} {
+        allow get: if signedIn();
+        allow list, create, delete: if isGoogle();
+        allow update: if isGoogle()
+          || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','loanId','borrower','borrowedAt','dueAt','lastReturn']));
+      }
+
+      match /loans/{loanId} {
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+        allow read: if isGoogle() || (signedIn() && resource.data.uid == request.auth.uid);
+        allow update: if isGoogle()
+          || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['returnedAt','returnedBy','returnState','returnNote','open']));
+        allow delete: if isGoogle();
+      }
+
+      match /students/{studentId} {
+        allow read, write: if isGoogle();
+      }
     }
   }
 }
----------- 여기까지 ----------
