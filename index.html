@@ -294,7 +294,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -1764,7 +1764,7 @@ function gearEditModal(){
 function gearTagModal(x){
   const url=tagUrl(ui.code, x.id);
   return `<h2>${esc(x.name)} 태그</h2><div class="invite"><div class="qrbox">${qrImg(url,180)}</div><div class="invite-txt">
-    <p>NFC 태그에는 아래 주소를 'URL'로 기록하세요. ('NFC Tools' 같은 무료 앱 → 쓰기 → URL 기록 → 붙여 넣기)</p><p class="url">${esc(url)}</p>
+    <p>${('NDEFReader' in window)?'아래 [이 폰으로 태그에 쓰기]를 쓰면 가장 쉬워요. 다른 앱으로 쓰려면 이 주소를 \'URL\'로 기록하세요.':'아이폰은 \'NFC Tools\' 같은 무료 앱에서 쓰기 → 기록 추가 → URL에 이 주소를 붙여 넣고 스티커에 대세요.'}</p><p class="url">${esc(url)}</p>
     <p class="muted">같은 주소의 QR을 태그 옆에 붙이면 NFC가 없는 폰으로도 열 수 있어요.</p>
     <div class="row"><button class="pri" data-act="ga-copy" data-id="${x.id}">주소 복사</button></div></div></div>
     ${nfcWriteBox(x)}
