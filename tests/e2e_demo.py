@@ -234,6 +234,7 @@ async def main():
         ok(bk and bk['who']=='4-2','합반은 가장 많이 쓴 반 기준으로 비교(4-2 확정)')
         # 합반 바로 예약 → 함께한 반 알림, 사용 횟수는 두 반 모두
         kd='p_multi|2026-12-17|5'
+        await pg.evaluate(f"window.__jjim.store().update(s=>{{delete s.bookings['{kd}']; delete s.bids['{kd}'];}})")  # 데모 씨앗(실제 날짜 기준)과 겹치지 않게
         r=await pg.evaluate(f"window.__jjim.store().update(s=>window.__jjim.A.direct(s,s.teachers.find(t=>t.id==='t_51'),'{kd}',['5-2']))")
         ok(r.get('ok'),'합반 바로 예약')
         ok(await pg.evaluate("window.__jjim.S.messages.some(m=>m.to==='t_52'&&m.text.includes('합반'))"),'함께한 반 담임에게 합반 알림')

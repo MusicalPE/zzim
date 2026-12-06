@@ -257,10 +257,21 @@ table.grid.one{min-width:0}
 .kresult{margin-top:12vh}.kresult h1{font-size:72px}.kresult p{font-size:26px}.kresult.good h1{color:#9ee6b8}.kresult.bad h1{color:#ffb4a6}
 .kiosk-in{position:absolute;left:-9999px;top:0;width:10px;opacity:0}
 /* 라벨 인쇄 */
-.labels{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff}
-.label{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed #999;padding:12px 16px;height:56mm;box-sizing:border-box;color:#111}
-.ltxt{display:flex;flex-direction:column;gap:4px}.ltxt b{font-size:22px}.ltxt span{font-size:13px}.lhow{color:#555}.lfoot{color:#888;font-size:11px!important}
-@media print{ header.top,footer,.demo-bar,.noprint,nav{display:none!important} body{background:#fff} .wrap{padding:0;max-width:none} .label{break-inside:avoid} @page{size:A4;margin:10mm} }
+.labopts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.labopts .field{margin:0}
+.labpick{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;max-height:180px;overflow:auto}
+.labpick label{display:flex;gap:6px;align-items:center;font-weight:400}
+.labels{display:grid;gap:0;background:#fff;justify-content:start}
+.label{display:flex;align-items:center;justify-content:space-between;gap:2mm;border:1px dashed #999;box-sizing:border-box;color:#111;overflow:hidden;background:#fff}
+.label .qr{width:var(--q)!important;height:var(--q)!important;flex:none;image-rendering:pixelated}
+.ltxt{display:flex;flex-direction:column;gap:1mm;min-width:0;flex:1 1 0;overflow:hidden}.ltxt span,.ltxt b{overflow-wrap:anywhere}.ltxt b{font-size:var(--nf);line-height:1.2;word-break:keep-all}.ltxt span{font-size:var(--sf)}.lhow{color:#555}.lfoot{color:#888}
+.label.stu{justify-content:center;text-align:center}.label.stu b{font-size:var(--nf)}
+.labels.a4cut{grid-template-columns:repeat(2,95mm)}.labels.a4cut .label{height:56mm;padding:4mm 5mm}
+.labels.a4st{grid-template-columns:repeat(3,63.5mm);column-gap:2.5mm}.labels.a4st .label{height:38.1mm;padding:2mm 3mm}
+.labels.lp{grid-template-columns:var(--w);row-gap:6mm}.labels.lp .label{width:var(--w);height:var(--h);padding:1.5mm 2mm}
+.labels.small .lhow,.labels.small .lfoot{display:none}
+@media print{ header.top,footer,.demo-bar,.noprint,nav{display:none!important} body{background:#fff} .wrap{padding:0;max-width:none} .label{break-inside:avoid}
+  .labels.a4st .label{border:none} .labels.lp{row-gap:0} .labels.lp .label{border:none;break-after:page} }
 .guide summary{cursor:pointer}
 .guidelist{margin:10px 0 0;padding-left:20px;line-height:1.7}
 .guidelist li{margin-bottom:6px}
@@ -294,7 +305,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '2.0.1';
+const VERSION = '2.1.0';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -1714,7 +1725,7 @@ function renderGearAdmin(){
     <ol class="guidelist">
       <li><b>기구 등록</b> — '기구 등록'을 눌러 바구니·묶음 하나를 기구 하나로 넣어요 (예: 피구공 바구니 10개, 줄넘기 20개 묶음). 학생도 빌려도 되는 기구면 '학생도 빌릴 수 있는 기구'에 체크해요.</li>
       <li><b>태그 붙이기</b> — 안드로이드 폰이면 크롬으로 찜!을 열고 기구의 '태그·QR' → <b>이 폰으로 태그에 쓰기</b>를 누른 뒤 NFC 스티커(NTAG213·215)에 대면 끝이에요. 창고 모드용 태그 번호도 함께 연결돼요. 아이폰은 '태그·QR'에서 주소를 복사해 'NFC Tools' 같은 무료 앱의 <b>쓰기 → 기록 추가 → URL</b>에 붙여 넣고 스티커에 대요. 다 쓴 태그는 아이폰·안드로이드 모두 앱 없이 찍으면 바로 열려요.</li>
-      <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 A4로 뽑아 바구니에 태그와 함께 붙여요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
+      <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 뽑아 바구니에 태그와 함께 붙여요. A4 종이, 21칸 라벨지, 라벨 프린터 중에서 고를 수 있고, 학생 이름표 라벨도 뽑을 수 있어요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
       <li><b>빌리기·반납</b> — 태그를 찍으면 창고에 있는 기구는 [빌리기], 빌려 간 기구는 [반납] 화면이 떠요. 반납은 물건을 든 사람 누구나 할 수 있어요. 선생님이 그 시간 찜! 예약이 있으면 그 수업용으로 자동 연결돼요.</li>
       <li><b>학생 빌리기</b> — 아래 '학생 빌리기'를 켜고 시간(점심시간·쉬는 시간)을 고르면, 학생은 학년·반·이름만 적고 빌려요. 한 번에 하나만 빌릴 수 있고, 점심시간은 설정의 요일별 신청 학년을 따라요.</li>
       <li><b>점검</b> — 반납할 때 '개수 모자람'이나 '고장'을 고르면 '점검 필요'로 올라와요. 확인한 뒤 '점검 끝'을 눌러야 다시 빌릴 수 있어요.</li>
@@ -1766,7 +1777,7 @@ function gearTagModal(x){
   return `<h2>${esc(x.name)} 태그</h2><div class="invite"><div class="qrbox">${qrImg(url,180)}</div><div class="invite-txt">
     <p>${('NDEFReader' in window)?'아래 [이 폰으로 태그에 쓰기]를 쓰면 가장 쉬워요. 다른 앱으로 쓰려면 이 주소를 \'URL\'로 기록하세요.':'아이폰은 \'NFC Tools\' 같은 무료 앱에서 쓰기 → 기록 추가 → URL에 이 주소를 붙여 넣고 스티커에 대세요.'}</p><p class="url">${esc(url)}</p>
     <p class="muted">같은 주소의 QR을 태그 옆에 붙이면 NFC가 없는 폰으로도 열 수 있어요.</p>
-    <div class="row"><button class="pri" data-act="ga-copy" data-id="${x.id}">주소 복사</button></div></div></div>
+    <div class="row"><button class="pri" data-act="ga-copy" data-id="${x.id}">주소 복사</button><button data-act="ga-label1" data-id="${x.id}">이 기구 라벨 인쇄</button></div></div></div>
     ${nfcWriteBox(x)}
     <div class="acts"><button data-act="close">닫기</button></div>`;
 }
@@ -1806,11 +1817,51 @@ async function nfcWriteStart(x){
     else fail('NFC를 켜지 못했어요. 폰 설정에서 NFC를 켜 주세요.');
   }
 }
-function renderLabels(){
-  const g=GA.gear;
-  return `<div class="noprint card row"><div style="flex:1"><b>라벨 인쇄</b><br><span class="muted">A4 한 장에 10개씩 나와요. 잘라서 바구니에 태그와 함께 붙이세요.</span></div><button class="pri" data-act="ga-print">인쇄</button><button data-act="ga-back">기구 창고로</button></div>
-    <div class="labels">${g.map(x=>`<div class="label"><div class="ltxt"><b>${esc(x.name)}</b><span>${x.count?esc(x.count)+'개 · ':''}${esc(x.place||'')}</span><span class="lhow">찍거나 QR을 비춰 빌리기·반납</span><span class="lfoot">찜! 체육 기구</span></div>${qrImg(tagUrl(ui.code,x.id),110)}</div>`).join('')}</div>`;
+const LAB_PAPERS={a4cut:'A4 일반 종이 (10칸, 잘라 쓰기)', a4st:'A4 라벨지 21칸 (63.5×38.1mm)', lp:'라벨 프린터 (한 장에 하나)'};
+const LAB_SIZES=['40x30','50x30','62x29','60x40','70x50','100x50'];
+function labOpt(){ if(!GA.lab){ let o={}; try{ o=JSON.parse(localStorage.getItem('jjim:labelopt')||'{}'); }catch(e){} GA.lab={paper:LAB_PAPERS[o.paper]?o.paper:'a4cut', size:LAB_SIZES.includes(o.size)?o.size:'50x30', copies:1, kind:'gear', sel:null}; } return GA.lab; }
+function labSave(){ const o=labOpt(); try{ localStorage.setItem('jjim:labelopt', JSON.stringify({paper:o.paper,size:o.size})); }catch(e){} }
+function labGeom(o){
+  if(o.paper==='a4cut') return {cls:'a4cut', page:'size:A4;margin:10mm', q:30, nf:'20px', sf:'12px', style:''};
+  if(o.paper==='a4st') return {cls:'a4st', page:'size:A4;margin:15.1mm 7.2mm', q:28, nf:'14px', sf:'9px', style:''};
+  const [w,h]=o.size.split('x').map(Number), small=h<40;
+  return {cls:'lp'+(small?' small':''), page:`size:${w}mm ${h}mm;margin:0`, q:Math.min(h-4, w*0.55), nf:(h<=30?'11pt':'14pt'), sf:'8pt', style:`--w:${w}mm;--h:${h}mm;`};
 }
+function labItems(o){
+  if(o.kind==='student') return (GS_students||[]).map(x=>({id:x.id, name:`${x.grade}-${x.class} ${x.number?x.number+'번 ':''}${x.name}`, stu:true}));
+  return GA.gear.map(x=>({id:x.id, name:x.name, sub:`${x.count?x.count+'개 · ':''}${x.place||''}`}));
+}
+function renderLabels(){
+  const o=labOpt();
+  if(o.kind==='student' && GS_students===null){ gearStore(ui.code).listStudents().then(l=>{ GS_students=l; render(); }); return `<div class="card">불러오는 중...</div>`; }
+  const all=labItems(o), sel=o.sel?all.filter(x=>o.sel.has(x.id)):all, geo=labGeom(o), copies=Math.max(1,Math.min(20,Number(o.copies)||1));
+  const list=[]; sel.forEach(x=>{ for(let i=0;i<copies;i++) list.push(x); });
+  const howTxt = o.paper==='a4cut' ? 'A4 한 장에 10개씩 나와요. 잘라서 바구니에 태그와 함께 붙이세요.'
+    : o.paper==='a4st' ? '63.5×38.1mm 21칸 라벨지에 맞춰 나와요. 인쇄 창에서 배율은 \'실제 크기(100%)\', 여백은 \'없음\' 또는 \'기본\'으로 두세요.'
+    : '라벨 하나가 한 장으로 나와요. 인쇄 창에서 라벨 프린터를 고르고, 용지 크기를 라벨 크기와 같게, 배율은 \'실제 크기(100%)\'로 두세요.';
+  const card = `<div class="noprint card"><div class="row"><div style="flex:1"><b>라벨 인쇄</b><br><span class="muted">${howTxt}</span></div><button class="pri" data-act="ga-print" ${list.length?'':'disabled'}>인쇄</button><button data-act="ga-back">기구 창고로</button></div>
+    <div class="labopts" style="margin-top:12px">
+      <div class="field"><label>무엇을</label><div class="row"><button class="small ${o.kind==='gear'?'pri':''}" data-act="ga-lk" data-k="gear">기구 라벨</button><button class="small ${o.kind==='student'?'pri':''}" data-act="ga-lk" data-k="student">학생 이름표</button></div></div>
+      <div class="field"><label for="lab-paper">용지</label><select id="lab-paper">${Object.entries(LAB_PAPERS).map(([k,v])=>`<option value="${k}" ${o.paper===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      ${o.paper==='lp'?`<div class="field"><label for="lab-size">라벨 크기 (가로×세로 mm)</label><select id="lab-size">${LAB_SIZES.map(z=>`<option value="${z}" ${o.size===z?'selected':''}>${z.replace('x','×')}</option>`).join('')}</select></div>`:''}
+      <div class="field"><label for="lab-copies">한 개당 장수</label><input id="lab-copies" type="number" min="1" max="20" value="${copies}" style="width:70px"></div>
+    </div>
+    ${all.length?`<div class="row" style="margin-top:10px"><span class="muted">${sel.length}/${all.length}개 고름 · 라벨 ${list.length}장</span><button class="small" data-act="ga-lsel" data-k="all">모두 고르기</button><button class="small" data-act="ga-lsel" data-k="none">모두 빼기</button></div>
+    <div class="labpick">${all.map(x=>`<label><input type="checkbox" class="lab-item" value="${esc(x.id)}" ${!o.sel||o.sel.has(x.id)?'checked':''}>${esc(x.name)}</label>`).join('')}</div>`
+    :`<p class="muted" style="margin-top:10px">${o.kind==='student'?'아직 넣은 학생이 없어요. 기구 창고의 \'학생 이름표\'에서 명렬표를 먼저 넣어 주세요.':'아직 등록한 기구가 없어요.'}</p>`}</div>`;
+  const one = x => x.stu
+    ? `<div class="label stu"><div class="ltxt"><b>${esc(x.name)}</b><span class="lfoot">찜! 기구 창고 이름표</span></div></div>`
+    : `<div class="label"><div class="ltxt"><b>${esc(x.name)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:''}<span class="lhow">찍거나 QR을 비춰 빌리기·반납</span><span class="lfoot">찜! 체육 기구</span></div>${qrImg(tagUrl(ui.code,x.id),240)}</div>`;
+  return card + `<style>@media print{@page{${geo.page}}}</style>
+    <div class="labels ${geo.cls}" style="${geo.style}--q:${geo.q}mm;--nf:${geo.nf};--sf:${geo.sf}">${list.map(one).join('')}</div>`;
+}
+document.addEventListener('change', e=>{
+  const t=e.target; if(!t || ui.view!=='labels') return; const o=labOpt();
+  if(t.id==='lab-paper'){ o.paper=t.value; labSave(); render(); }
+  else if(t.id==='lab-size'){ o.size=t.value; labSave(); render(); }
+  else if(t.id==='lab-copies'){ o.copies=Math.max(1,Math.min(20,Number(t.value)||1)); render(); }
+  else if(t.classList && t.classList.contains('lab-item')){ const ids=[...document.querySelectorAll('.lab-item')].filter(c=>c.checked).map(c=>c.value); o.sel=new Set(ids); render(); }
+});
 async function gearAdminAct(a, b){
   const gs=gearStore(ui.code), id=b.dataset.id;
   switch(a){
@@ -1831,7 +1882,10 @@ async function gearAdminAct(a, b){
     case 'ga-copy': await copyText(tagUrl(ui.code,id)); return;
     case 'ga-write': { const x=GA.gear.find(z=>z.id===id); if(x) await nfcWriteStart(x); return; }
     case 'ga-write-stop': try{ TW.ctrl && TW.ctrl.abort(); }catch(e){} TW.state='idle'; renderModal(); return;
-    case 'ga-labels': ui.view='labels'; render(); return;
+    case 'ga-labels': { const o=labOpt(); o.kind='gear'; o.sel=null; ui.view='labels'; render(); window.scrollTo(0,0); return; }
+    case 'ga-label1': { const o=labOpt(); o.kind='gear'; o.sel=new Set([id]); ui.modal=null; renderModal(); ui.view='labels'; render(); window.scrollTo(0,0); return; }
+    case 'ga-lk': { const o=labOpt(); o.kind=b.dataset.k; o.sel=null; render(); return; }
+    case 'ga-lsel': { const o=labOpt(); o.sel=b.dataset.k==='all'?null:new Set(); render(); return; }
     case 'ga-back': ui.view='gear'; render(); return;
     case 'ga-print': try{ window.print(); }catch(e){ toast('인쇄 창을 열지 못했어요.'); } return;
     case 'gs-save': {
