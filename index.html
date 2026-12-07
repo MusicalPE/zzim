@@ -265,7 +265,7 @@ table.grid.one{min-width:0}
 .label{display:flex;align-items:center;justify-content:space-between;gap:2mm;border:1px dashed #999;box-sizing:border-box;color:#111;overflow:hidden;background:#fff}
 .label .qr{width:var(--q)!important;height:var(--q)!important;flex:none;image-rendering:pixelated}
 .ltxt{display:flex;flex-direction:column;gap:1mm;min-width:0;flex:1 1 0;overflow:hidden}.ltxt span,.ltxt b{overflow-wrap:anywhere}.ltxt b{font-size:var(--nf);line-height:1.2;word-break:keep-all}.ltxt span{font-size:var(--sf)}.lhow{color:#555}.lfoot{color:#888}
-.label.stu{justify-content:center;text-align:center}.label.stu b{font-size:var(--nf)}
+.label.stu b{font-size:var(--nf)}
 .labels.a4cut{grid-template-columns:repeat(2,95mm)}.labels.a4cut .label{height:56mm;padding:4mm 5mm}
 .labels.a4st{grid-template-columns:repeat(3,63.5mm);column-gap:2.5mm}.labels.a4st .label{height:38.1mm;padding:2mm 3mm}
 .labels.lp{grid-template-columns:var(--w);row-gap:6mm}.labels.lp .label{width:var(--w);height:var(--h);padding:1.5mm 2mm}
@@ -305,7 +305,7 @@ const FIREBASE_CONFIG = {
   storageBucket: "...", messagingSenderId: "...", appId: "..."
 };
 */
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const BETA = true;            // 시험판 표시 (앱 모음에 공개할 때 false 로)
 const FEEDBACK_URL = 'https://musicalpe.github.io/hearim/?p=vcxwx2';      // 의견 받기 설문 주소 (헤아림). 비어 있으면 '의견 보내기' 단추가 숨겨짐
 const DOW = ['일','월','화','수','목','금','토'];
@@ -1725,12 +1725,12 @@ function renderGearAdmin(){
     <ol class="guidelist">
       <li><b>기구 등록</b> — '기구 등록'을 눌러 바구니·묶음 하나를 기구 하나로 넣어요 (예: 피구공 바구니 10개, 줄넘기 20개 묶음). 학생도 빌려도 되는 기구면 '학생도 빌릴 수 있는 기구'에 체크해요.</li>
       <li><b>태그 붙이기</b> — 안드로이드 폰이면 크롬으로 찜!을 열고 기구의 '태그·QR' → <b>이 폰으로 태그에 쓰기</b>를 누른 뒤 NFC 스티커(NTAG213·215)에 대면 끝이에요. 창고 모드용 태그 번호도 함께 연결돼요. 아이폰은 '태그·QR'에서 주소를 복사해 'NFC Tools' 같은 무료 앱의 <b>쓰기 → 기록 추가 → URL</b>에 붙여 넣고 스티커에 대요. 다 쓴 태그는 아이폰·안드로이드 모두 앱 없이 찍으면 바로 열려요.</li>
-      <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 뽑아 바구니에 태그와 함께 붙여요. A4 종이, 21칸 라벨지, 라벨 프린터 중에서 고를 수 있고, 학생 이름표 라벨도 뽑을 수 있어요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
+      <li><b>라벨 붙이기</b> — '라벨 인쇄'로 이름과 QR이 담긴 라벨을 뽑아 바구니에 태그와 함께 붙여요. A4 종이, 21칸 라벨지, 라벨 프린터 중에서 고를 수 있고, 학생 이름표 라벨(이름+QR)도 뽑을 수 있어요. NFC가 없거나 꺼 둔 폰은 QR로 열면 돼요.</li>
       <li><b>빌리기·반납</b> — 태그를 찍으면 창고에 있는 기구는 [빌리기], 빌려 간 기구는 [반납] 화면이 떠요. 반납은 물건을 든 사람 누구나 할 수 있어요. 선생님이 그 시간 찜! 예약이 있으면 그 수업용으로 자동 연결돼요.</li>
       <li><b>학생 빌리기</b> — 아래 '학생 빌리기'를 켜고 시간(점심시간·쉬는 시간)을 고르면, 학생은 학년·반·이름만 적고 빌려요. 한 번에 하나만 빌릴 수 있고, 점심시간은 설정의 요일별 신청 학년을 따라요.</li>
       <li><b>점검</b> — 반납할 때 '개수 모자람'이나 '고장'을 고르면 '점검 필요'로 올라와요. 확인한 뒤 '점검 끝'을 눌러야 다시 빌릴 수 있어요.</li>
       <li><b>하교 전 확인</b> — 늦은 기구는 빨간색으로 위에 보이고, '하교 전 점검'에 오후 ${GEAR_DAY_END}까지 안 돌아온 기구가 모여요. 담임 선생님은 '내 예약'에서 우리 반이 빌린 기구를 볼 수 있어요.</li>
-      <li><b>창고 모드 (선택)</b> — 창고 앞 태블릿·노트북에 키보드 방식 NFC 리더기를 꽂고 '창고 모드 켜기'를 누르면, 이름표와 바구니를 찍어 빌리기·반납하는 전용 화면이 돼요. 기구는 수정 창의 '태그 찍어서 연결', 학생 이름표는 '학생 이름표'에서 명렬표를 넣고 차례로 찍어 연결해요. 끌 때는 켤 때 정한 비밀번호가 필요해요.</li>
+      <li><b>창고 모드 (선택)</b> — 창고 앞 태블릿·노트북에 USB 리더기를 꽂고 '창고 모드 켜기'를 누르면, 이름표와 바구니를 찍어 빌리기·반납하는 전용 화면이 돼요. <b>QR 코드 리더기</b>는 기구 라벨과 학생 이름표 라벨의 QR을 바로 읽어서 따로 연결할 필요가 없어요(학생 이름표는 '학생 이름표'에서 명렬표를 넣은 뒤 라벨 인쇄로 뽑아요). <b>NFC 리더기</b>는 기구는 수정 창의 '태그 찍어서 연결', 학생 이름표는 '학생 이름표'에서 차례로 찍어 연결해요. 두 리더기를 함께 꽂아 써도 돼요. 끌 때는 켤 때 정한 비밀번호가 필요해요.</li>
     </ol></details>`;
   let h=h0+`<div class="card"><h2>기구 창고</h2><div class="gsum"><span><b>${cnt('available')}</b>창고에 있음</span><span><b>${cnt('out')}</b>빌려 감</span><span class="${checks.length?'warn':''}"><b>${checks.length}</b>점검 필요</span></div>
     <div class="row"><button class="pri" data-act="ga-new">기구 등록</button><button data-act="ga-labels" ${g.length?'':'disabled'}>라벨 인쇄</button><button data-act="ga-reload">새로 불러오기</button></div></div>`;
@@ -1755,7 +1755,7 @@ function renderGearAdmin(){
     <h3>이번 달 많이 빌린 기구</h3>${tops.length?`<p>${tops.map(([n,c])=>`${esc(n)} ${c}회`).join(' · ')}</p>`:'<p class="muted">없어요.</p>'}
     <h3>고장·모자람 신고</h3>${bad.length?`<ul class="list">${bad.map(l=>`<li><span class="muted">${esc(whenLabel(l.returnedAt))}</span><b>${esc(l.gearName)}</b><span>${l.returnState==='broken'?'고장':'개수 모자람'}${l.returnNote?' · '+esc(l.returnNote):''}</span><span class="muted">${esc(l.returnedBy||'')}</span></li>`).join('')}</ul>`:'<p class="muted">없어요.</p>'}</div>`;
   const rm=readerMode();
-  h+=`<div class="card"><h2>창고 모드 (NFC 리더기)</h2><p class="muted">창고 앞 태블릿·노트북에 리더기를 연결해 두고, 이름표와 바구니를 찍어 빌리기·반납해요. 이 기기가 창고 전용 화면이 되고, 끌 때는 아래 비밀번호(또는 체육 선생님 구글 계정)가 필요해요.</p>
+  h+=`<div class="card"><h2>창고 모드 (NFC·QR 리더기)</h2><p class="muted">창고 앞 태블릿·노트북에 USB 리더기(NFC 리더기나 QR 코드 리더기)를 연결해 두고, 이름표와 바구니를 찍어 빌리기·반납해요. QR 리더기는 라벨의 QR을 그대로 읽어서 따로 연결할 것이 없어요. 이 기기가 창고 전용 화면이 되고, 끌 때는 아래 비밀번호(또는 체육 선생님 구글 계정)가 필요해요.</p>
     <div class="row"><input id="k-newpin" type="password" inputmode="numeric" maxlength="4" placeholder="끌 때 쓸 비밀번호 4자리" style="width:200px"><button class="pri" data-act="k-on">창고 모드 켜기</button></div>
     <div class="row" style="margin-top:10px"><span class="muted">리더기 번호 방식</span><select id="gr-mode"><option value="auto" ${rm==='auto'?'selected':''}>자동으로 알아보기</option><option value="hex" ${rm==='hex'?'selected':''}>16진수 (예: 04A2B3C4)</option><option value="dec" ${rm==='dec'?'selected':''}>10진수 (예: 3306447812)</option></select><button data-act="gr-save">저장</button></div></div>`;
   h+=renderStudentCards();
@@ -1850,7 +1850,7 @@ function renderLabels(){
     <div class="labpick">${all.map(x=>`<label><input type="checkbox" class="lab-item" value="${esc(x.id)}" ${!o.sel||o.sel.has(x.id)?'checked':''}>${esc(x.name)}</label>`).join('')}</div>`
     :`<p class="muted" style="margin-top:10px">${o.kind==='student'?'아직 넣은 학생이 없어요. 기구 창고의 \'학생 이름표\'에서 명렬표를 먼저 넣어 주세요.':'아직 등록한 기구가 없어요.'}</p>`}</div>`;
   const one = x => x.stu
-    ? `<div class="label stu"><div class="ltxt"><b>${esc(x.name)}</b><span class="lfoot">찜! 기구 창고 이름표</span></div></div>`
+    ? `<div class="label stu"><div class="ltxt"><b>${esc(x.name)}</b><span class="lfoot">찜! 기구 창고 이름표</span></div>${qrImg(stuQr(x.id),240)}</div>`
     : `<div class="label"><div class="ltxt"><b>${esc(x.name)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:''}<span class="lhow">찍거나 QR을 비춰 빌리기·반납</span><span class="lfoot">찜! 체육 기구</span></div>${qrImg(tagUrl(ui.code,x.id),240)}</div>`;
   return card + `<style>@media print{@page{${geo.page}}}</style>
     <div class="labels ${geo.cls}" style="${geo.style}--q:${geo.q}mm;--nf:${geo.nf};--sf:${geo.sf}">${list.map(one).join('')}</div>`;
@@ -1958,13 +1958,46 @@ function kioskShow(title, text, kind, keepWho){
   K.result={title, text, kind}; K.step='result'; render();
   clearTimeout(K.timer); K.timer=setTimeout(()=>kioskReset(keepWho), 3000);
 }
+/* QR 리더기(USB, 키보드처럼 입력): 한글 입력 상태로 찍혀도 영문 자판으로 되돌려 읽기 */
+const KO_CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', KO_JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', KO_JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const KO_KEY={ㄱ:'r',ㄲ:'R',ㄴ:'s',ㄷ:'e',ㄸ:'E',ㄹ:'f',ㅁ:'a',ㅂ:'q',ㅃ:'Q',ㅅ:'t',ㅆ:'T',ㅇ:'d',ㅈ:'w',ㅉ:'W',ㅊ:'c',ㅋ:'z',ㅌ:'x',ㅍ:'v',ㅎ:'g',ㅏ:'k',ㅐ:'o',ㅑ:'i',ㅒ:'O',ㅓ:'j',ㅔ:'p',ㅕ:'u',ㅖ:'P',ㅗ:'h',ㅛ:'y',ㅜ:'n',ㅠ:'b',ㅡ:'m',ㅣ:'l',ㅘ:'hk',ㅙ:'ho',ㅚ:'hl',ㅝ:'nj',ㅞ:'np',ㅟ:'nl',ㅢ:'ml',ㄳ:'rt',ㄵ:'sw',ㄶ:'sg',ㄺ:'fr',ㄻ:'fa',ㄼ:'fq',ㄽ:'ft',ㄾ:'fx',ㄿ:'fv',ㅀ:'fg',ㅄ:'qt'};
+function koToKeys(str){
+  let o=''; for(const ch of String(str||'')){ const c=ch.charCodeAt(0);
+    if(c>=0xAC00 && c<=0xD7A3){ const i=c-0xAC00; o+=KO_KEY[KO_CHO[Math.floor(i/588)]]+KO_KEY[KO_JUNG[Math.floor((i%588)/28)]]+(i%28?KO_KEY[KO_JONG[i%28]]:''); }
+    else o+= KO_KEY[ch]!==undefined ? KO_KEY[ch] : ch; }
+  return o;
+}
+const stuQr = sid => 'zzimst-'+sid;
+function qrScanParse(raw){
+  const t=koToKeys(String(raw||'').trim()).toLowerCase();
+  let m=t.match(/zzimst-([a-z0-9]+)/); if(m) return {student:m[1]};
+  m=t.match(/[?&]g=([a-z0-9-]+)/); if(m){ const sc=t.match(/[?&]s=([a-z0-9]+)/); return {gear:m[1], school:sc?sc[1]:''}; }
+  return null;
+}
 async function kioskScan(raw){
+  const q=qrScanParse(raw);
+  if(q){
+    const gs=gearStore(ui.code);
+    if(K.step==='result'){ clearTimeout(K.timer); }
+    if(q.student){ const l=K.students||await gs.listStudents(); const st=l.find(x=>String(x.id).toLowerCase()===q.student);
+      if(!st){ kioskShow('등록되지 않은 이름표예요', '체육 선생님께 명렬표에 이름을 넣어 달라고 해 주세요.', 'bad', kioskWhoValid()); return; }
+      K.who={who:'student', grade:String(st.grade), class:String(st.class), name:st.name}; K.whoUntil=Date.now()+10000; K.step='gear'; render(); return; }
+    if(q.school && q.school!==String(ui.code).toLowerCase()){ kioskShow('다른 학교 라벨이에요', '이 창고에 등록된 기구의 QR을 찍어 주세요.', 'bad', kioskWhoValid()); return; }
+    const g=await gs.getGear(q.gear);
+    return kioskGotGear(g);
+  }
+  return kioskScanUid(raw);
+}
+async function kioskScanUid(raw){
   const gs=gearStore(ui.code), c=uidCandidates(raw);
   if(!c.length) return;
   if(K.step==='result'){ clearTimeout(K.timer); }
   const st=await gs.findStudentByUid(c);
   if(st){ K.who={who:'student', grade:String(st.grade), class:String(st.class), name:st.name}; K.whoUntil=Date.now()+10000; K.step='gear'; render(); return; }
   const g=await gs.findGearByUid(c);
+  return kioskGotGear(g);
+}
+function kioskGotGear(g){
   if(!g){ kioskShow('등록되지 않은 태그예요', '체육 선생님께 기구나 이름표 태그를 연결해 달라고 해 주세요.', 'bad', kioskWhoValid()); return; }
   K.gear=g;
   if(g.status==='out'){ K.step='return'; K.retState='ok'; render(); return; }

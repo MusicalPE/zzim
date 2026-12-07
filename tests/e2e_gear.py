@@ -188,6 +188,22 @@ async def main():
         await scan('FFFF0000')
         ok('등록되지 않은 태그' in await pg.inner_text('.kiosk'),'창고: 등록 안 된 태그 안내')
         await pg.wait_for_timeout(3300)
+        # USB QR 리더기: 한글 입력 상태로 찍혀도 읽기
+        KO={'r':'ㄱ','s':'ㄴ','e':'ㄷ','f':'ㄹ','a':'ㅁ','q':'ㅂ','t':'ㅅ','d':'ㅇ','w':'ㅈ','c':'ㅊ','z':'ㅋ','x':'ㅌ','v':'ㅍ','g':'ㅎ','k':'ㅏ','o':'ㅐ','i':'ㅑ','j':'ㅓ','p':'ㅔ','u':'ㅕ','h':'ㅗ','y':'ㅛ','n':'ㅜ','b':'ㅠ','m':'ㅡ','l':'ㅣ'}
+        ko=lambda t:''.join(KO.get(c,c) for c in t)
+        stl=await pg.evaluate("window.__jjim.gstore().listStudents()")
+        sb=[x for x in stl if x['name']=='이바다'][0]
+        await pg.click('[data-act=k-cancel]') if await pg.locator('[data-act=k-cancel]').count() else None
+        await scan('ㅋ캬'+ko('mst-'+sb['id']))
+        ok('이바다' in await pg.inner_text('.kiosk') and '바구니를 찍어' in await pg.inner_text('.kiosk'),'QR 리더기: 학생 이름표 QR(한글 입력 상태)')
+        await scan(ko('https://musicalpe.github.io/zzim/?s=demo&g=g-demo03&demo'))
+        ok('배드민턴 라켓' in await pg.inner_text('.kiosk'),'QR 리더기: 기구 라벨 QR(한글 입력 상태)')
+        await pg.wait_for_timeout(3300)
+        await pg.click('[data-act=k-cancel]') if await pg.locator('[data-act=k-cancel]').count() else None
+        await pg.wait_for_timeout(300)
+        await scan('https://musicalpe.github.io/zzim/?s=other1&g=g-demo03')
+        ok('다른 학교 라벨' in await pg.inner_text('.kiosk'),'QR 리더기: 다른 학교 라벨 안내')
+        await pg.wait_for_timeout(3300)
         # 끄기 확인
         await pg.click('[data-act=k-exit]'); await pg.fill('#k-pin','0000'); await pg.click('[data-act=k-exit-pin]'); await pg.wait_for_timeout(200)
         ok(await pg.locator('.kiosk').count()==1,'창고 모드: 비밀번호 틀리면 안 꺼짐')
